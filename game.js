@@ -58,8 +58,8 @@
 
   const UNIT_DEFS = {
     worker: {
-      name: "拓荒者",
-      role: "工程单位 · 采集 / 建造",
+      name: "Инженер",
+      role: "Инженер · добыча / строительство",
       hp: 110,
       armor: 0,
       damage: 8,
@@ -72,12 +72,12 @@
       buildTime: 9,
       source: "core",
       tier: "I",
-      statLabel: "载能",
+      statLabel: "Груз",
       stat: "8",
     },
     ranger: {
-      name: "长弓手",
-      role: "远程突击 · 反制轻型单位",
+      name: "Стрелок",
+      role: "Дальний бой · против лёгких целей",
       hp: 145,
       armor: 1,
       damage: 19,
@@ -90,12 +90,12 @@
       buildTime: 11,
       source: "barracks",
       tier: "II",
-      statLabel: "射程",
+      statLabel: "Дальность",
       stat: "185",
     },
     guard: {
-      name: "重装守卫",
-      role: "前线突击 · 高耐久装甲",
+      name: "Гвардеец",
+      role: "Передовая · тяжёлая броня",
       hp: 315,
       armor: 4,
       damage: 34,
@@ -108,41 +108,41 @@
       buildTime: 16,
       source: "barracks",
       tier: "III",
-      statLabel: "装甲",
+      statLabel: "Броня",
       stat: "4",
     },
   };
 
   const BUILDING_DEFS = {
     core: {
-      name: "远征母舰",
-      role: "指挥核心 · 生产拓荒者",
+      name: "Командный корабль",
+      role: "Командное ядро · подготовка инженеров",
       hp: 2850,
       armor: 5,
       radius: 67,
       cost: 0,
       buildTime: 0,
       supply: 10,
-      tier: "CORE",
-      statLabel: "防御",
-      stat: "相位脉冲",
+      tier: "ЯДРО",
+      statLabel: "Защита",
+      stat: "Фазовый импульс",
     },
     enemyCore: {
-      name: "腐化母巢",
-      role: "敌方指挥核心 · 腐化源",
+      name: "Улей скверны",
+      role: "Вражеское ядро · источник скверны",
       hp: 2450,
       armor: 4,
       radius: 72,
       cost: 0,
       buildTime: 0,
       supply: 0,
-      tier: "CORE",
-      statLabel: "防御",
-      stat: "酸蚀孢子",
+      tier: "ЯДРО",
+      statLabel: "Защита",
+      stat: "Кислотные споры",
     },
     barracks: {
-      name: "折跃兵营",
-      role: "军事建筑 · 训练作战单位",
+      name: "Казарма",
+      role: "Военное здание · подготовка войск",
       hp: 820,
       armor: 3,
       radius: 44,
@@ -150,12 +150,12 @@
       buildTime: 14,
       supply: 0,
       tier: "II",
-      statLabel: "功能",
-      stat: "单位生产",
+      statLabel: "Функция",
+      stat: "Подготовка войск",
     },
     habitat: {
-      name: "生态栖息舱",
-      role: "支援建筑 · 提升舰队编制",
+      name: "Жилой модуль",
+      role: "Поддержка · увеличение лимита войск",
       hp: 620,
       armor: 2,
       radius: 37,
@@ -163,12 +163,12 @@
       buildTime: 10,
       supply: 6,
       tier: "I",
-      statLabel: "编制",
+      statLabel: "Лимит",
       stat: "+6",
     },
     turret: {
-      name: "相位炮塔",
-      role: "防御建筑 · 自动索敌",
+      name: "Фазовая турель",
+      role: "Оборона · автоматический огонь",
       hp: 560,
       armor: 4,
       radius: 31,
@@ -176,37 +176,37 @@
       buildTime: 12,
       supply: 0,
       tier: "II",
-      statLabel: "射程",
+      statLabel: "Дальность",
       stat: "235",
     },
   };
 
   const DIFFICULTIES = {
     cadet: {
-      name: "新兵",
+      name: "Новобранец",
       code: "01",
       pressure: 1,
-      reward: "战术档案 × 0.75",
+      reward: "Тактический архив × 0.75",
       firstWave: 56,
       waveInterval: 41,
       enemyScale: 0.82,
       waveGrowth: 0.72,
     },
     veteran: {
-      name: "老兵",
+      name: "Ветеран",
       code: "02",
       pressure: 2,
-      reward: "战术档案 × 1.25",
+      reward: "Тактический архив × 1.25",
       firstWave: 42,
       waveInterval: 33,
       enemyScale: 1,
       waveGrowth: 0.94,
     },
     nightmare: {
-      name: "梦魇",
+      name: "Кошмар",
       code: "03",
       pressure: 3,
-      reward: "战术档案 × 1.75",
+      reward: "Тактический архив × 1.75",
       firstWave: 29,
       waveInterval: 25,
       enemyScale: 1.22,
@@ -215,15 +215,15 @@
   };
 
   const ICONS = {
-    worker: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="19" fill="rgba(87,232,196,.12)" stroke="currentColor" stroke-width="1.4"/><path d="m32 11 18 10v22L32 53 14 43V21Z" fill="rgba(7,27,21,.8)" stroke="currentColor" stroke-width="1.7"/><path d="m32 21 9 5v10l-9 6-9-6V26Z" fill="rgba(96,247,210,.22)" stroke="currentColor"/><circle cx="32" cy="32" r="3" fill="currentColor"/><path d="M14 24 5 18m45 6 9-6M14 42 5 48m45-6 9 6" stroke="currentColor" stroke-width="1.2"/></svg>`,
-    ranger: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m20 52 8-18-5-11 9-7 10 8-2 14 8 14-8 3-5-13-8 13Z" fill="rgba(7,27,21,.8)" stroke="currentColor" stroke-width="1.5"/><circle cx="34" cy="19" r="6" fill="rgba(91,231,196,.2)" stroke="currentColor"/><path d="m25 33 32-9m-7-5 12 2-8 9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 52h27" stroke="currentColor" opacity=".45"/></svg>`,
-    guard: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m15 23 13-11 20 8 5 18-8 17H21l-9-15Z" fill="rgba(7,27,21,.8)" stroke="currentColor" stroke-width="1.5"/><path d="M22 20 9 28l2 22 13 7 9-9-6-25Z" fill="rgba(95,240,203,.16)" stroke="currentColor" stroke-width="1.4"/><path d="M17 28h18v17H19Z" fill="rgba(4,17,13,.65)" stroke="currentColor"/><circle cx="39" cy="25" r="4" fill="currentColor"/><path d="m46 14 7 8-5 18-7-5Z" fill="rgba(9,31,24,.8)" stroke="currentColor"/></svg>`,
-    core: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 46 20 17l12-8 15 8 10 29-16 14H23Z" fill="rgba(7,28,22,.8)" stroke="currentColor" stroke-width="1.3"/><path d="m32 6 10 17-10 29-10-29Z" fill="rgba(102,248,212,.18)" stroke="currentColor"/><circle cx="32" cy="35" r="10" fill="none" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="32" cy="35" r="3.5" fill="currentColor"/><path d="M18 52h28M23 57h18" stroke="currentColor" opacity=".6"/></svg>`,
+    worker: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="19" fill="rgba(35,137,255,.12)" stroke="currentColor" stroke-width="1.4"/><path d="m32 11 18 10v22L32 53 14 43V21Z" fill="rgba(15,18,25,.8)" stroke="currentColor" stroke-width="1.7"/><path d="m32 21 9 5v10l-9 6-9-6V26Z" fill="rgba(35,137,255,.22)" stroke="currentColor"/><circle cx="32" cy="32" r="3" fill="currentColor"/><path d="M14 24 5 18m45 6 9-6M14 42 5 48m45-6 9 6" stroke="currentColor" stroke-width="1.2"/></svg>`,
+    ranger: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m20 52 8-18-5-11 9-7 10 8-2 14 8 14-8 3-5-13-8 13Z" fill="rgba(15,18,25,.8)" stroke="currentColor" stroke-width="1.5"/><circle cx="34" cy="19" r="6" fill="rgba(35,137,255,.2)" stroke="currentColor"/><path d="m25 33 32-9m-7-5 12 2-8 9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 52h27" stroke="currentColor" opacity=".45"/></svg>`,
+    guard: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m15 23 13-11 20 8 5 18-8 17H21l-9-15Z" fill="rgba(15,18,25,.8)" stroke="currentColor" stroke-width="1.5"/><path d="M22 20 9 28l2 22 13 7 9-9-6-25Z" fill="rgba(35,137,255,.16)" stroke="currentColor" stroke-width="1.4"/><path d="M17 28h18v17H19Z" fill="rgba(8,11,18,.65)" stroke="currentColor"/><circle cx="39" cy="25" r="4" fill="currentColor"/><path d="m46 14 7 8-5 18-7-5Z" fill="rgba(18,21,28,.8)" stroke="currentColor"/></svg>`,
+    core: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 46 20 17l12-8 15 8 10 29-16 14H23Z" fill="rgba(16,19,26,.8)" stroke="currentColor" stroke-width="1.3"/><path d="m32 6 10 17-10 29-10-29Z" fill="rgba(35,137,255,.18)" stroke="currentColor"/><circle cx="32" cy="35" r="10" fill="none" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="32" cy="35" r="3.5" fill="currentColor"/><path d="M18 52h28M23 57h18" stroke="currentColor" opacity=".6"/></svg>`,
     enemyCore: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 4 22 15 6 24-18 17H19L4 42l8-23Z" fill="rgba(37,13,12,.8)" stroke="currentColor" stroke-width="1.3"/><path d="m32 10-8 17 8 29 9-29Z" fill="rgba(255,103,82,.18)" stroke="currentColor"/><circle cx="32" cy="33" r="13" fill="none" stroke="currentColor" stroke-dasharray="2 4"/><path d="m32 21 5 10-5 14-5-14Z" fill="currentColor"/><path d="m14 20-7-7m43 7 7-7M9 46 2 52m53-6 7 6" stroke="currentColor" opacity=".55"/></svg>`,
-    barracks: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m7 47 5-25 21-12 24 11-4 29-24 8Z" fill="rgba(7,26,20,.8)" stroke="currentColor" stroke-width="1.4"/><path d="m19 44 2-18 12-6 12 7-3 21-12 4Z" fill="rgba(91,235,199,.12)" stroke="currentColor"/><path d="m23 40 20-9-3 13-14 4Z" fill="rgba(95,247,210,.3)" stroke="currentColor"/><path d="m25 13-7 22m26-19 9 22" stroke="currentColor" opacity=".55"/></svg>`,
-    habitat: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m8 43 9-19 16-10 18 8 8 20-13 15H21Z" fill="rgba(7,26,20,.8)" stroke="currentColor" stroke-width="1.4"/><path d="M16 39c2-14 10-19 19-18 9 1 15 8 16 18-11 7-24 8-35 0Z" fill="rgba(101,231,197,.13)" stroke="currentColor"/><circle cx="31" cy="31" r="3" fill="currentColor"/><path d="M25 54v-8m14 8v-9M11 40H5m50-1h6" stroke="currentColor" opacity=".6"/></svg>`,
-    turret: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m13 49 6-25 13-7 14 7 7 24-20 12Z" fill="rgba(7,26,20,.8)" stroke="currentColor" stroke-width="1.4"/><circle cx="33" cy="34" r="12" fill="rgba(92,238,201,.13)" stroke="currentColor"/><path d="m30 28 27-17m-3 4 7-1-3 7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="33" cy="34" r="3" fill="currentColor"/><path d="m18 42-7 6m38-7 8 6" stroke="currentColor" opacity=".5"/></svg>`,
-    crystal: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m31 5 16 20-4 30-15 5-13-9V24Z" fill="rgba(94,241,207,.13)" stroke="currentColor" stroke-width="1.3"/><path d="m31 5 5 26-17-7m17 7 11-6m-11 6-2 29" fill="none" stroke="currentColor" opacity=".8"/><path d="m12 30 13-9 6 10-17 23" fill="none" stroke="currentColor" opacity=".38"/></svg>`,
+    barracks: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m7 47 5-25 21-12 24 11-4 29-24 8Z" fill="rgba(15,18,25,.8)" stroke="currentColor" stroke-width="1.4"/><path d="m19 44 2-18 12-6 12 7-3 21-12 4Z" fill="rgba(35,137,255,.12)" stroke="currentColor"/><path d="m23 40 20-9-3 13-14 4Z" fill="rgba(35,137,255,.3)" stroke="currentColor"/><path d="m25 13-7 22m26-19 9 22" stroke="currentColor" opacity=".55"/></svg>`,
+    habitat: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m8 43 9-19 16-10 18 8 8 20-13 15H21Z" fill="rgba(15,18,25,.8)" stroke="currentColor" stroke-width="1.4"/><path d="M16 39c2-14 10-19 19-18 9 1 15 8 16 18-11 7-24 8-35 0Z" fill="rgba(35,137,255,.13)" stroke="currentColor"/><circle cx="31" cy="31" r="3" fill="currentColor"/><path d="M25 54v-8m14 8v-9M11 40H5m50-1h6" stroke="currentColor" opacity=".6"/></svg>`,
+    turret: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m13 49 6-25 13-7 14 7 7 24-20 12Z" fill="rgba(15,18,25,.8)" stroke="currentColor" stroke-width="1.4"/><circle cx="33" cy="34" r="12" fill="rgba(35,137,255,.13)" stroke="currentColor"/><path d="m30 28 27-17m-3 4 7-1-3 7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="33" cy="34" r="3" fill="currentColor"/><path d="m18 42-7 6m38-7 8 6" stroke="currentColor" opacity=".5"/></svg>`,
+    crystal: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m31 5 16 20-4 30-15 5-13-9V24Z" fill="rgba(35,137,255,.13)" stroke="currentColor" stroke-width="1.3"/><path d="m31 5 5 26-17-7m17 7 11-6m-11 6-2 29" fill="none" stroke="currentColor" opacity=".8"/><path d="m12 30 13-9 6 10-17 23" fill="none" stroke="currentColor" opacity=".38"/></svg>`,
   };
 
   const COMMAND_ICONS = {
@@ -333,13 +333,13 @@
   }
 
   function teamColor(team, bright = false) {
-    if (team === PLAYER) return bright ? "#9affe9" : "#65f6d2";
+    if (team === PLAYER) return bright ? "#168bff" : "#2389ff";
     if (team === ENEMY) return bright ? "#ffb1a6" : "#ff7563";
-    return "#d5bf86";
+    return "#168bff";
   }
 
   function teamDark(team) {
-    return team === ENEMY ? "#3b1715" : "#0b2d24";
+    return team === ENEMY ? "#3b1715" : "#1c1f26";
   }
 
   function colorAlpha(hex, alpha) {
@@ -471,7 +471,7 @@
       team: NEUTRAL,
       category: "resource",
       kind: "crystal",
-      name: "星壤晶体",
+      name: "Кристаллы",
       x,
       y,
       radius: 34,
@@ -550,7 +550,7 @@
     tutorialFirstWaveShown = false;
     input.selectionBox = null;
     input.dragStart = null;
-    updateTip("框选拓荒者，按 B 建造折跃兵营。先让经济持续运转。", false);
+    updateTip("Выделите инженеров рамкой и нажмите B, чтобы построить казарму. Не останавливайте добычу.", false);
 
     addBuilding("core", PLAYER, 435, 1370);
     const enemyCore = addBuilding("core", ENEMY, 2600, 525);
@@ -621,10 +621,10 @@
     ui.helpScreen.setAttribute("aria-hidden", "true");
     startAmbient();
     playSound("deploy");
-    toast(`作战协议 ${getDifficulty().name} 已启用`, "success");
+    toast(`Уровень сложности: ${getDifficulty().name}`, "success");
     selectEntities(game.units.filter((u) => u.team === PLAYER && u.kind === "worker"));
     setTimeout(() => {
-      if (!game.ended) toast("拓荒者正在自动采集晶能 · 按 B 建造兵营", "default", 4300);
+      if (!game.ended) toast("Инженеры уже добывают кристаллы · B — построить казарму", "default", 4300);
     }, 700);
   }
 
@@ -766,8 +766,8 @@
     game.crystals += amount;
     game.gathered += amount;
     game.depositLog.push({ time: game.elapsed, amount });
-    createFloatingText(x, y, `+${amount}`, "#8effdf");
-    createRing(x, y, 5, 42, "#6bebc5", 0.65);
+    createFloatingText(x, y, `+${amount}`, "#168bff");
+    createRing(x, y, 5, 42, "#2389ff", 0.65);
     playSound("deposit");
     uiSignature = "";
   }
@@ -789,12 +789,12 @@
     if (!def) return;
     const workers = game.selected.filter((e) => e.category === "unit" && e.team === PLAYER && e.kind === "worker");
     if (!workers.length) {
-      toast("需要选择至少一名拓荒者才能建造", "warning");
+      toast("Для строительства выберите хотя бы одного инженера", "warning");
       playSound("error");
       return;
     }
     if (!hasResource(def.cost)) {
-      toast(`晶能不足 · 还需要 ${def.cost - game.crystals}`, "warning");
+      toast(`Недостаточно кристаллов · не хватает ${def.cost - game.crystals}`, "warning");
       playSound("error");
       return;
     }
@@ -809,7 +809,7 @@
     };
     canvas.style.cursor = "crosshair";
     ui.placementHint.classList.add("is-visible");
-    ui.placementHint.querySelector("b").textContent = `部署${def.name}`;
+    ui.placementHint.querySelector("b").textContent = `Размещение: ${def.name}`;
     uiSignature = "";
     updateHud(true);
     playSound("mode");
@@ -830,7 +830,7 @@
   function setPendingAttackMove() {
     const units = game.selected.filter((e) => e.category === "unit" && e.team === PLAYER);
     if (!units.length) {
-      toast("先选择作战单位", "warning");
+      toast("Сначала выберите войска", "warning");
       return;
     }
     cancelPlacement();
@@ -845,12 +845,12 @@
     const placement = game.placement;
     if (!placement) return;
     if (!canPlaceBuilding(placement.kind, placement.x, placement.y)) {
-      toast("此处空间不足，无法部署建筑", "warning");
+      toast("Недостаточно места для здания", "warning");
       playSound("error");
       return;
     }
     if (!spendCrystals(placement.cost)) {
-      toast("晶能不足", "warning");
+      toast("Недостаточно кристаллов", "warning");
       playSound("error");
       return;
     }
@@ -859,7 +859,7 @@
       .sort((a, b) => dist(a, placement) - dist(b, placement));
     if (!workers.length) {
       game.crystals += placement.cost;
-      toast("建造者已失去响应", "warning");
+      toast("Связь со строителем потеряна", "warning");
       cancelPlacement();
       return;
     }
@@ -872,10 +872,10 @@
         worker.order = { type: "build", targetId: building.id };
       }
     });
-    createRing(building.x, building.y, 18, building.radius + 30, "#72f3d0", 1.1);
-    createParticles(building.x, building.y, "#8fffdf", 16, 48);
+    createRing(building.x, building.y, 18, building.radius + 30, "#2389ff", 1.1);
+    createParticles(building.x, building.y, "#168bff", 16, 48);
     playSound("place");
-    toast(`${BUILDING_DEFS[placement.kind].name}部署完成 · 拓荒者开始施工`, "default");
+    toast(`${BUILDING_DEFS[placement.kind].name}: площадка готова · инженеры начинают строительство`, "default");
     cancelPlacement();
     selectEntities([building], false);
   }
@@ -893,7 +893,7 @@
         if (["core", "barracks"].includes(building.kind) && point) {
           building.rally = { x: point.x, y: point.y };
           createRing(point.x, point.y, 4, 25, teamColor(PLAYER), 0.7);
-          createFloatingText(point.x, point.y - 15, "集结点", "#8bead1");
+          createFloatingText(point.x, point.y - 15, "Точка сбора", "#2389ff");
         }
       });
       if (selectedBuildings.length) playSound("command");
@@ -928,7 +928,7 @@
       createTargetMarker(targetEntity.x, targetEntity.y, "#ff8a76");
       playSound("order");
     } else if (targetEntity?.category === "resource") {
-      createTargetMarker(targetEntity.x, targetEntity.y, "#76f4d0");
+      createTargetMarker(targetEntity.x, targetEntity.y, "#2389ff");
       playSound("order");
     } else if (point) {
       createTargetMarker(point.x, point.y, teamColor(PLAYER));
@@ -936,7 +936,7 @@
     }
 
     if (workerCount > 0 && targetEntity?.category === "resource" && game.selected.every((e) => e.kind === "worker")) {
-      updateTip("拓荒者会往返母舰交付晶体。保持至少 3 名拓荒者持续采集。");
+      updateTip("Инженеры доставляют кристаллы на командный корабль. Оставляйте на добыче хотя бы 3 инженеров.");
     }
   }
 
@@ -1165,16 +1165,16 @@
             createParticles(
               node.x + Math.cos(unit.angle + Math.PI) * 18,
               node.y + Math.sin(unit.angle + Math.PI) * 18,
-              "#8fffe0",
+              "#168bff",
               2,
               35
             );
           }
           if (node.amount <= 0) {
-            createRing(node.x, node.y, 15, 60, "#8bf5d8", 0.8);
-            createParticles(node.x, node.y, "#8fffe0", 13, 58);
+            createRing(node.x, node.y, 15, 60, "#2389ff", 0.8);
+            createParticles(node.x, node.y, "#168bff", 13, 58);
             node.dead = true;
-            toast("晶体矿脉已枯竭 · 拓荒者正在寻找下一处矿点", "warning");
+            toast("Месторождение истощено · инженеры ищут следующее", "warning");
           }
         }
       }
@@ -1223,7 +1223,7 @@
           createParticles(
             building.x + (Math.random() - 0.5) * building.radius,
             building.y + (Math.random() - 0.5) * building.radius,
-            "#8dfbe0",
+            "#168bff",
             1,
             38
           );
@@ -1266,7 +1266,7 @@
           createParticles(
             building.x + (Math.random() - 0.5) * building.radius * 1.4,
             building.y + (Math.random() - 0.5) * building.radius,
-            "#8ef2d8",
+            "#168bff",
             1,
             45
           );
@@ -1294,15 +1294,15 @@
           );
           if (spawned && building.rally) issueMove(spawned, building.rally.x, building.rally.y);
           if (building.team === PLAYER) {
-            createRing(spawned.x, spawned.y, 3, 30, "#75f0cf", 0.6);
-            toast(`${def.name}已抵达战场`, "default", 1800);
+            createRing(spawned.x, spawned.y, 3, 30, "#2389ff", 0.6);
+            toast(`${def.name}: прибыл на поле боя`, "default", 1800);
             playSound("spawn");
           }
           building.queue.shift();
           building.queueProgress = 0;
           building.supplyBlocked = false;
         } else if (building.team === PLAYER && !building.supplyBlocked) {
-          toast("编制已满，单位生产暂停", "warning");
+          toast("Лимит войск достигнут · подготовка приостановлена", "warning");
           building.queueProgress = def.buildTime;
           building.supplyBlocked = true;
         }
@@ -1335,18 +1335,18 @@
         unit.targetId = null;
       }
     });
-    createRing(building.x, building.y, 20, building.radius + 48, "#9fffe2", 1);
-    createParticles(building.x, building.y, "#b8ffe9", 28, 95);
+    createRing(building.x, building.y, 20, building.radius + 48, "#168bff", 1);
+    createParticles(building.x, building.y, "#168bff", 28, 95);
     playSound("complete");
-    toast(`${building.name}建造完成`, "success", 2600);
+    toast(`${building.name}: строительство завершено`, "success", 2600);
     if (building.team === PLAYER) {
       if (building.kind === "barracks") {
         game.objectives.barracks = true;
-        updateTip("折跃兵营已上线。选择兵营后按 R 训练长弓手，按 G 训练重装守卫。");
-        toast("新任务：训练 6 名战斗单位", "default", 3800);
+        updateTip("Казарма готова. Выберите её: R — подготовить стрелка, G — гвардейца.");
+        toast("Новая задача: подготовьте 6 бойцов", "default", 3800);
       }
       if (building.kind === "habitat" && calculateSupply(PLAYER) + 3 >= calculateSupplyCap(PLAYER)) {
-        updateTip("编制即将满载。继续建造生态栖息舱，为后续部队腾出编制。");
+        updateTip("Лимит войск почти исчерпан. Постройте ещё жилой модуль для подкреплений.");
       }
     }
     uiSignature = "";
@@ -1438,18 +1438,18 @@
       });
       createRing(entity.x, entity.y, 8, entity.radius * 2.8, deathColor, 1.2);
       createParticles(entity.x, entity.y, deathColor, 44, 145, 1.8);
-      createParticles(entity.x, entity.y, "#ffd49a", 20, 110, 1.1);
+      createParticles(entity.x, entity.y, "#2389ff", 20, 110, 1.1);
       game.shake = 12;
       playSound("explosion");
       if (entity.kind === "enemyCore") {
         game.objectives.core = true;
-        toast("腐化母巢结构崩解 · 任务目标达成", "success", 5000);
+        toast("Улей скверны разрушен · задача выполнена", "success", 5000);
         setOutcome("victory");
       } else if (entity.kind === "core" && entity.team === PLAYER) {
-        toast("远征母舰失去信号", "warning", 4000);
+        toast("Связь с командным кораблём потеряна", "warning", 4000);
         setOutcome("defeat");
       } else if (entity.team === ENEMY) {
-        toast(`${entity.name}已被摧毁`, "success", 2200);
+        toast(`${entity.name}: уничтожено`, "success", 2200);
       }
     } else {
       createParticles(entity.x, entity.y, deathColor, entity.kind === "guard" ? 20 : 12, 90, 0.8);
@@ -1461,7 +1461,7 @@
     }
     if (entity.kind === "worker" && entity.team === PLAYER) {
       const remainingWorkers = game.units.filter((u) => u.team === PLAYER && u.kind === "worker" && !u.dead);
-      if (!remainingWorkers.length) toast("警告：已无拓荒者可以维持经济", "warning", 4500);
+      if (!remainingWorkers.length) toast("Внимание: инженеров для добычи ресурсов не осталось", "warning", 4500);
     }
     uiSignature = "";
   }
@@ -1480,11 +1480,11 @@
     game.paused = true;
     const victory = game.outcome === "victory";
     const survivors = game.units.filter((u) => u.team === PLAYER && !u.dead).length;
-    $("#endTitle").textContent = victory ? "裂隙已肃清" : "母舰信号中断";
-    $("#endKicker").textContent = victory ? "MISSION ACCOMPLISHED" : "OPERATION FAILED";
+    $("#endTitle").textContent = victory ? "Разлом зачищен" : "Сигнал корабля потерян";
+    $("#endKicker").textContent = victory ? "ЗАДАЧА ВЫПОЛНЕНА" : "ОПЕРАЦИЯ ПРОВАЛЕНА";
     $("#endCopy").textContent = victory
-      ? "腐化母巢停止响应，星门航道重新开放。远征军得以继续向星壤深处推进。"
-      : "远征母舰已被腐化潮吞没。重新集结部队，夺回裂隙盆地。";
+      ? "Улей скверны уничтожен, путь к звёздным вратам открыт. Экспедиция продолжает наступление в глубь сектора."
+      : "Командный корабль пал под натиском скверны. Перегруппируйте войска и верните контроль над котловиной разлома.";
     $("#resultTime").textContent = formatTime(game.elapsed);
     $("#resultKills").textContent = String(game.kills);
     $("#resultCrystals").textContent = String(game.gathered);
@@ -1531,7 +1531,7 @@
     issueGroupMove(units, target.x + (Math.random() - 0.5) * 90, target.y + (Math.random() - 0.5) * 90, "attackmove");
     game.waveAnnounced = false;
     game.nextWave = Math.max(17, difficulty.waveInterval - (game.wave - 1) * 1.4);
-    toast(`第 ${game.wave} 波腐化部队正在逼近`, "warning", 3900);
+    toast(`Приближается волна скверны № ${game.wave}`, "warning", 3900);
     setTimeout(() => {
       if (!game.ended && game.outcome !== "victory") playSound("warning");
     }, 450);
@@ -1544,10 +1544,10 @@
       game.waveAnnounced = true;
       if (!tutorialFirstWaveShown) {
         tutorialFirstWaveShown = true;
-        toast("侦测到敌群：让重装守卫站在长弓手前方", "warning", 4300);
-        updateTip("敌群会优先冲击母舰。用 Q 攻击移动清剿沿途目标，不要只守在家门口。");
+        toast("Враг обнаружен: поставьте гвардейцев впереди стрелков", "warning", 4300);
+        updateTip("Враг стремится к командному кораблю. Q — наступление с атакой целей по пути. Не ограничивайтесь обороной базы.");
       } else {
-        toast("敌方生物信号正在集结", "warning", 2800);
+        toast("Вражеские биосигналы собираются", "warning", 2800);
       }
       playSound("alert");
     }
@@ -1651,17 +1651,17 @@
     const rng = createRng(0x73a4c1);
 
     const baseGradient = tctx.createLinearGradient(0, 0, WORLD.width, WORLD.height);
-    baseGradient.addColorStop(0, "#11201c");
-    baseGradient.addColorStop(0.42, "#16271f");
-    baseGradient.addColorStop(0.7, "#1a2820");
-    baseGradient.addColorStop(1, "#251d18");
+    baseGradient.addColorStop(0, "#171a21");
+    baseGradient.addColorStop(0.42, "#1c1f26");
+    baseGradient.addColorStop(0.7, "#1e2128");
+    baseGradient.addColorStop(1, "#202329");
     tctx.fillStyle = baseGradient;
     tctx.fillRect(0, 0, WORLD.width, WORLD.height);
 
     const playerGlow = tctx.createRadialGradient(420, 1370, 20, 420, 1370, 530);
-    playerGlow.addColorStop(0, "rgba(70, 148, 120, 0.19)");
-    playerGlow.addColorStop(0.45, "rgba(39, 91, 73, 0.09)");
-    playerGlow.addColorStop(1, "rgba(12, 25, 20, 0)");
+    playerGlow.addColorStop(0, "rgba(105,113,125, 0.19)");
+    playerGlow.addColorStop(0.45, "rgba(65,68,75, 0.09)");
+    playerGlow.addColorStop(1, "rgba(16,19,26, 0)");
     tctx.fillStyle = playerGlow;
     tctx.fillRect(0, 700, 1100, 1200);
 
@@ -1693,18 +1693,18 @@
     tctx.save();
     tctx.lineCap = "round";
     tctx.lineJoin = "round";
-    tctx.strokeStyle = "rgba(105, 105, 73, 0.2)";
+    tctx.strokeStyle = "rgba(86,94,106, 0.2)";
     tctx.lineWidth = 310;
     tctx.stroke(route);
-    tctx.strokeStyle = "rgba(143, 128, 87, 0.11)";
+    tctx.strokeStyle = "rgba(111,119,131, 0.11)";
     tctx.lineWidth = 245;
     tctx.stroke(route);
-    tctx.strokeStyle = "rgba(208, 184, 125, 0.06)";
+    tctx.strokeStyle = "rgba(164,172,184, 0.06)";
     tctx.lineWidth = 105;
     tctx.stroke(route);
     tctx.setLineDash([4, 30]);
     tctx.lineDashOffset = 18;
-    tctx.strokeStyle = "rgba(210, 207, 160, 0.16)";
+    tctx.strokeStyle = "rgba(184,192,204, 0.16)";
     tctx.lineWidth = 1.2;
     tctx.stroke(route);
     tctx.restore();
@@ -1723,17 +1723,17 @@
         py += length / 5;
         tctx.lineTo(px, py);
       }
-      tctx.strokeStyle = "rgba(4, 12, 10, 0.16)";
+      tctx.strokeStyle = "rgba(6,9,16, 0.16)";
       tctx.lineWidth = 5 + rng() * 11;
       tctx.stroke();
-      tctx.strokeStyle = "rgba(90, 144, 123, 0.07)";
+      tctx.strokeStyle = "rgba(111,119,131, 0.07)";
       tctx.lineWidth = 0.8;
       tctx.stroke();
     }
 
     // Survey grid.
     tctx.save();
-    tctx.strokeStyle = "rgba(151, 189, 171, 0.045)";
+    tctx.strokeStyle = "rgba(162,170,182, 0.045)";
     tctx.lineWidth = 0.7;
     for (let x = 0; x <= WORLD.width; x += 100) {
       tctx.beginPath();
@@ -1758,7 +1758,7 @@
       tctx.save();
       tctx.translate(x, y);
       tctx.rotate(rng() * TAU);
-      tctx.fillStyle = "rgba(97, 104, 85, 0.11)";
+      tctx.fillStyle = "rgba(87,95,107, 0.11)";
       polygonPath(tctx, [
         [-size, size * 0.2],
         [-size * 0.35, -size * 0.65],
@@ -1766,7 +1766,7 @@
         [size * 0.55, size * 0.7],
       ]);
       tctx.fill();
-      tctx.strokeStyle = "rgba(189, 180, 137, 0.07)";
+      tctx.strokeStyle = "rgba(161,169,181, 0.07)";
       tctx.stroke();
       tctx.restore();
     }
@@ -1777,8 +1777,8 @@
       const y = rng() * WORLD.height;
       const size = 1 + rng() * 4;
       tctx.strokeStyle = x > 2250
-        ? `rgba(159, 120, 78, ${0.04 + rng() * 0.06})`
-        : `rgba(99, 157, 121, ${0.04 + rng() * 0.08})`;
+        ? `rgba(111,119,131, ${0.04 + rng() * 0.06})`
+        : `rgba(118,126,138, ${0.04 + rng() * 0.08})`;
       tctx.lineWidth = 0.55 + rng() * 0.7;
       tctx.beginPath();
       tctx.moveTo(x, y);
@@ -1790,10 +1790,10 @@
     tctx.save();
     tctx.font = "600 9px Bahnschrift, sans-serif";
     tctx.letterSpacing = "0.17em";
-    tctx.fillStyle = "rgba(155, 192, 173, 0.1)";
-    tctx.fillText("GRID 07 // AETHER BASIN", 116, 178);
-    tctx.fillText("SECTOR R-13", 1220, 1770);
-    tctx.strokeStyle = "rgba(175, 205, 188, 0.07)";
+    tctx.fillStyle = "rgba(165,173,185, 0.1)";
+    tctx.fillText("СЕТКА 07 // TCD Strategy", 116, 178);
+    tctx.fillText("СЕКТОР R-13", 1220, 1770);
+    tctx.strokeStyle = "rgba(181,189,201, 0.07)";
     tctx.beginPath();
     tctx.moveTo(116, 188);
     tctx.lineTo(340, 188);
@@ -1804,7 +1804,7 @@
     tctx.save();
     tctx.translate(1585, 980);
     tctx.rotate(-0.18);
-    tctx.strokeStyle = "rgba(135, 178, 153, 0.07)";
+    tctx.strokeStyle = "rgba(147,155,167, 0.07)";
     tctx.lineWidth = 1;
     for (let i = 0; i < 3; i += 1) {
       tctx.beginPath();
@@ -1820,8 +1820,8 @@
     // Soft map edge shading.
     const edge = tctx.createRadialGradient(WORLD.width / 2, WORLD.height / 2, 620, WORLD.width / 2, WORLD.height / 2, 1850);
     edge.addColorStop(0, "rgba(0,0,0,0)");
-    edge.addColorStop(0.72, "rgba(2,9,7,0.08)");
-    edge.addColorStop(1, "rgba(1,7,5,0.52)");
+    edge.addColorStop(0.72, "rgba(3,6,13,0.08)");
+    edge.addColorStop(1, "rgba(1,4,11,0.52)");
     tctx.fillStyle = edge;
     tctx.fillRect(0, 0, WORLD.width, WORLD.height);
 
@@ -1832,7 +1832,7 @@
     mctx.drawImage(terrainCanvas, 0, 0, WORLD.width, WORLD.height, 0, 0, 260, 154);
     const vignette = mctx.createRadialGradient(130, 77, 26, 130, 77, 165);
     vignette.addColorStop(0, "rgba(0,0,0,0)");
-    vignette.addColorStop(1, "rgba(2,8,7,0.44)");
+    vignette.addColorStop(1, "rgba(3,6,13,0.44)");
     mctx.fillStyle = vignette;
     mctx.fillRect(0, 0, 260, 154);
   }
@@ -1878,9 +1878,9 @@
     const x = entity.x - width / 2;
     const y = entity.y - entity.radius - 15 + yOffset;
     ctx.save();
-    ctx.fillStyle = "rgba(2, 8, 6, 0.76)";
+    ctx.fillStyle = "rgba(2,5,12, 0.76)";
     ctx.fillRect(x - 1, y - 1, width + 2, 5);
-    ctx.fillStyle = entity.team === ENEMY ? "#ff7867" : ratio < 0.35 ? "#f2b165" : "#66efcb";
+    ctx.fillStyle = entity.team === ENEMY ? "#ff7867" : ratio < 0.35 ? "#f2b165" : "#2389ff";
     ctx.fillRect(x, y, width * ratio, 3);
     ctx.fillStyle = "rgba(255,255,255,.35)";
     ctx.fillRect(x, y, width * ratio, 1);
@@ -1893,7 +1893,7 @@
     ctx.save();
     ctx.translate(entity.x, entity.y);
     ctx.scale(1, 0.54);
-    ctx.fillStyle = "rgba(1, 8, 6, 0.42)";
+    ctx.fillStyle = "rgba(2,5,12, 0.42)";
     ctx.beginPath();
     ctx.arc(8, 14, entity.radius * 1.15, 0, TAU);
     ctx.fill();
@@ -1926,7 +1926,7 @@
 
     ctx.save();
     ctx.scale(1, 0.55);
-    ctx.fillStyle = "rgba(0, 5, 4, 0.52)";
+    ctx.fillStyle = "rgba(0,3,10, 0.52)";
     ctx.beginPath();
     ctx.ellipse(8, 12, entity.radius * 1.04, entity.radius * 1.04, 0, 0, TAU);
     ctx.fill();
@@ -1935,15 +1935,15 @@
     ctx.save();
     ctx.scale(1, 0.56);
     regularPolygon(ctx, 0, 0, entity.radius * 0.94, enemy ? 8 : 6, Math.PI / 6);
-    ctx.fillStyle = enemy ? "#241713" : "#102b23";
+    ctx.fillStyle = enemy ? "#241713" : "#1c1f26";
     ctx.fill();
     ctx.strokeStyle = colorAlpha(color, 0.38);
     ctx.lineWidth = 1.4;
     ctx.stroke();
     regularPolygon(ctx, 0, 0, entity.radius * 0.77, enemy ? 8 : 6, Math.PI / 6);
-    ctx.fillStyle = enemy ? "#361c17" : "#173c30";
+    ctx.fillStyle = enemy ? "#361c17" : "#292c33";
     ctx.fill();
-    ctx.strokeStyle = "rgba(195, 207, 174, 0.08)";
+    ctx.strokeStyle = "rgba(184,192,204, 0.08)";
     ctx.stroke();
     for (let i = 0; i < 6; i += 1) {
       ctx.save();
@@ -1981,7 +1981,7 @@
         [entity.radius * 1.08, 9],
         [entity.radius * 0.56, 15],
       ]);
-      ctx.fillStyle = enemy ? "#2b1a16" : "#132c24";
+      ctx.fillStyle = enemy ? "#2b1a16" : "#1e2128";
       ctx.fill();
       ctx.strokeStyle = colorAlpha(color, 0.24);
       ctx.stroke();
@@ -2004,7 +2004,7 @@
     ctx.shadowBlur = 0;
 
     regularPolygon(ctx, 0, -14, 28, 6, Math.PI / 6);
-    ctx.fillStyle = enemy ? "#3a211b" : "#18382e";
+    ctx.fillStyle = enemy ? "#3a211b" : "#272a31";
     ctx.fill();
     ctx.strokeStyle = colorAlpha(color, 0.56);
     ctx.stroke();
@@ -2061,7 +2061,7 @@
     ctx.translate(entity.x, entity.y);
     ctx.globalAlpha = entity.underConstruction ? 0.52 : 1;
 
-    ctx.fillStyle = "rgba(0,5,4,.5)";
+    ctx.fillStyle = "rgba(0,3,10,.5)";
     ctx.beginPath();
     ctx.ellipse(8, 12, entity.radius * 1.05, entity.radius * 0.56, 0, 0, TAU);
     ctx.fill();
@@ -2075,7 +2075,7 @@
       [21, 26],
       [-20, 28],
     ]);
-    ctx.fillStyle = entity.team === ENEMY ? "#2b1915" : "#142a23";
+    ctx.fillStyle = entity.team === ENEMY ? "#2b1915" : "#1d2027";
     ctx.fill();
     ctx.strokeStyle = colorAlpha(color, 0.35);
     ctx.lineWidth = 1.3;
@@ -2090,9 +2090,9 @@
       [8, 20],
       [-10, 18],
     ]);
-    ctx.fillStyle = entity.team === ENEMY ? "#39221c" : "#214036";
+    ctx.fillStyle = entity.team === ENEMY ? "#39221c" : "#2f3239";
     ctx.fill();
-    ctx.strokeStyle = "rgba(205, 225, 210, .1)";
+    ctx.strokeStyle = "rgba(35,137,255, .1)";
     ctx.stroke();
 
     // Launch lane and energy aperture.
@@ -2120,7 +2120,7 @@
     }
 
     // Side antennae.
-    ctx.strokeStyle = "rgba(168, 194, 180, .25)";
+    ctx.strokeStyle = "rgba(173,181,193, .25)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(-28, -14);
@@ -2162,7 +2162,7 @@
     ctx.translate(entity.x, entity.y);
     ctx.globalAlpha = entity.underConstruction ? 0.52 : 1;
 
-    ctx.fillStyle = "rgba(0,5,4,.48)";
+    ctx.fillStyle = "rgba(0,3,10,.48)";
     ctx.beginPath();
     ctx.ellipse(7, 11, entity.radius * 1.08, entity.radius * 0.54, 0, 0, TAU);
     ctx.fill();
@@ -2171,7 +2171,7 @@
     for (let i = 0; i < 4; i += 1) {
       ctx.save();
       ctx.rotate((i / 4) * TAU + Math.PI / 4);
-      ctx.fillStyle = entity.team === ENEMY ? "#2c1915" : "#153027";
+      ctx.fillStyle = entity.team === ENEMY ? "#2c1915" : "#21242b";
       ctx.fillRect(24, -4, 21, 8);
       ctx.strokeStyle = colorAlpha(color, 0.18);
       ctx.strokeRect(24, -4, 21, 8);
@@ -2179,7 +2179,7 @@
     }
 
     regularPolygon(ctx, 0, 0, 31, 8, Math.PI / 8);
-    ctx.fillStyle = entity.team === ENEMY ? "#302019" : "#18372d";
+    ctx.fillStyle = entity.team === ENEMY ? "#302019" : "#262930";
     ctx.fill();
     ctx.strokeStyle = colorAlpha(color, 0.3);
     ctx.stroke();
@@ -2187,7 +2187,7 @@
     const dome = ctx.createRadialGradient(-8, -12, 2, 0, 0, 29);
     dome.addColorStop(0, colorAlpha(bright, 0.33));
     dome.addColorStop(0.55, colorAlpha(color, 0.1));
-    dome.addColorStop(1, "rgba(4,16,12,.72)");
+    dome.addColorStop(1, "rgba(8,11,18,.72)");
     ctx.fillStyle = dome;
     ctx.beginPath();
     ctx.arc(0, -6, 25, Math.PI, 0);
@@ -2218,12 +2218,12 @@
     ctx.translate(entity.x, entity.y);
     ctx.globalAlpha = entity.underConstruction ? 0.52 : 1;
 
-    ctx.fillStyle = "rgba(0,5,4,.5)";
+    ctx.fillStyle = "rgba(0,3,10,.5)";
     ctx.beginPath();
     ctx.ellipse(6, 9, 34, 17, 0, 0, TAU);
     ctx.fill();
     regularPolygon(ctx, 0, 0, 27, 6, Math.PI / 6);
-    ctx.fillStyle = entity.team === ENEMY ? "#301b17" : "#163026";
+    ctx.fillStyle = entity.team === ENEMY ? "#301b17" : "#21242b";
     ctx.fill();
     ctx.strokeStyle = colorAlpha(color, 0.33);
     ctx.lineWidth = 1.2;
@@ -2231,7 +2231,7 @@
 
     ctx.save();
     ctx.rotate(entity.barrelAngle);
-    ctx.fillStyle = entity.team === ENEMY ? "#402a20" : "#213e34";
+    ctx.fillStyle = entity.team === ENEMY ? "#402a20" : "#2e3138";
     polygonPath(ctx, [[-6, -7], [28, -5], [35, 0], [28, 5], [-6, 7]]);
     ctx.fill();
     ctx.strokeStyle = colorAlpha(color, 0.3);
@@ -2241,7 +2241,7 @@
     ctx.restore();
 
     regularPolygon(ctx, 0, 0, 14, 8, Math.PI / 8);
-    ctx.fillStyle = "#0a1b15";
+    ctx.fillStyle = "#10131a";
     ctx.fill();
     ctx.strokeStyle = colorAlpha(color, 0.43);
     ctx.stroke();
@@ -2262,7 +2262,7 @@
     const ratio = clamp(entity.progress, 0, 1);
     ctx.save();
     ctx.translate(entity.x, entity.y);
-    ctx.strokeStyle = "rgba(120, 244, 213, .3)";
+    ctx.strokeStyle = "rgba(35,137,255, .3)";
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 5]);
     ctx.beginPath();
@@ -2275,7 +2275,7 @@
       const angle = (i / 4) * TAU + Math.PI / 4;
       ctx.save();
       ctx.rotate(angle);
-      ctx.strokeStyle = "rgba(159, 255, 231, .26)";
+      ctx.strokeStyle = "rgba(35,137,255, .26)";
       ctx.beginPath();
       ctx.moveTo(entity.radius * 0.35, 0);
       ctx.lineTo(entity.radius * 0.9, 0);
@@ -2284,16 +2284,16 @@
       ctx.restore();
     }
 
-    ctx.fillStyle = "rgba(5, 19, 15, .82)";
+    ctx.fillStyle = "rgba(10,13,20, .82)";
     ctx.fillRect(-34, entity.radius * 0.58, 68, 11);
-    ctx.fillStyle = "rgba(104, 243, 208, .22)";
+    ctx.fillStyle = "rgba(35,137,255, .22)";
     ctx.fillRect(-33, entity.radius * 0.58 + 1, 66, 9);
-    ctx.fillStyle = "#69f1cd";
+    ctx.fillStyle = "#2389ff";
     ctx.fillRect(-33, entity.radius * 0.58 + 1, 66 * ratio, 9);
-    ctx.fillStyle = "#03100d";
+    ctx.fillStyle = "#080b12";
     ctx.font = "600 7px Bahnschrift, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(`DEPLOY ${Math.round(ratio * 100)}%`, 0, entity.radius * 0.58 + 8);
+    ctx.fillText(`СТРОЙКА ${Math.round(ratio * 100)}%`, 0, entity.radius * 0.58 + 8);
     ctx.restore();
   }
 
@@ -2306,7 +2306,7 @@
     const width = metrics.width + 18;
     const x = entity.x - width / 2;
     const y = entity.y - entity.radius - 37;
-    ctx.fillStyle = "rgba(3, 12, 9, .88)";
+    ctx.fillStyle = "rgba(5,8,15, .88)";
     ctx.fillRect(x, y, width, 19);
     ctx.strokeStyle = colorAlpha(color, 0.26);
     ctx.strokeRect(x, y, width, 19);
@@ -2321,14 +2321,14 @@
     const t = performance.now() * 0.003;
     ctx.save();
     ctx.translate(rally.x, rally.y);
-    ctx.strokeStyle = "rgba(122, 243, 211, .38)";
+    ctx.strokeStyle = "rgba(35,137,255, .38)";
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
     ctx.ellipse(0, 0, 16 + Math.sin(t) * 2, 8, 0, 0, TAU);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "rgba(118, 241, 209, .72)";
+    ctx.fillStyle = "rgba(35,137,255, .72)";
     polygonPath(ctx, [[0, -18], [6, -8], [0, -11], [-6, -8]]);
     ctx.fill();
     ctx.restore();
@@ -2345,7 +2345,7 @@
 
     ctx.save();
     ctx.translate(unit.x, unit.y);
-    ctx.fillStyle = "rgba(0, 5, 4, .46)";
+    ctx.fillStyle = "rgba(0,3,10, .46)";
     ctx.beginPath();
     ctx.ellipse(unit.radius * 0.35, unit.radius * 0.58 + 3, unit.radius * 0.9, unit.radius * 0.43, 0, 0, TAU);
     ctx.fill();
@@ -2369,13 +2369,13 @@
         ctx.restore();
       }
       regularPolygon(ctx, 0, 0, 12.5, 6, Math.PI / 6);
-      ctx.fillStyle = unit.team === ENEMY ? "#3a1c17" : "#16372d";
+      ctx.fillStyle = unit.team === ENEMY ? "#3a1c17" : "#262930";
       ctx.fill();
       ctx.strokeStyle = colorAlpha(color, 0.62);
       ctx.lineWidth = 1.2;
       ctx.stroke();
       regularPolygon(ctx, 0, 0, 7, 6, Math.PI / 6);
-      ctx.fillStyle = unit.team === ENEMY ? "#7b2f22" : "#217f66";
+      ctx.fillStyle = unit.team === ENEMY ? "#7b2f22" : "#54575e";
       ctx.fill();
       ctx.shadowColor = color;
       ctx.shadowBlur = 8;
@@ -2386,8 +2386,8 @@
       ctx.shadowBlur = 0;
       if (unit.carry > 0) {
         ctx.rotate(-angle);
-        ctx.fillStyle = "#a9ffe6";
-        ctx.shadowColor = "#74fbd4";
+        ctx.fillStyle = "#168bff";
+        ctx.shadowColor = "#2389ff";
         ctx.shadowBlur = 7;
         polygonPath(ctx, [[-4, 2], [0, -5], [4, 2], [1, 7]]);
         ctx.fill();
@@ -2398,12 +2398,12 @@
       ctx.save();
       ctx.rotate(angle);
       const stride = unit.moving ? Math.sin(performance.now() * 0.012 + unit.bobSeed) * 4 : 0;
-      ctx.fillStyle = unit.team === ENEMY ? "#3b211b" : "#203c32";
+      ctx.fillStyle = unit.team === ENEMY ? "#3b211b" : "#2c2f36";
       ctx.fillRect(-12, -14 + stride, 8, 10);
       ctx.fillRect(-12, 5 - stride, 8, 9);
 
       // Shield forward.
-      ctx.fillStyle = unit.team === ENEMY ? "#51241c" : "#193a2e";
+      ctx.fillStyle = unit.team === ENEMY ? "#51241c" : "#282b32";
       polygonPath(ctx, [[8, -18], [19, -13], [21, 1], [16, 16], [8, 20], [4, 7], [5, -8]]);
       ctx.fill();
       ctx.strokeStyle = colorAlpha(color, 0.54);
@@ -2418,7 +2418,7 @@
 
       // Armored torso.
       polygonPath(ctx, [[-10, -11], [5, -16], [12, -7], [8, 10], [-6, 14], [-13, 3]]);
-      ctx.fillStyle = unit.team === ENEMY ? "#4a261e" : "#28483c";
+      ctx.fillStyle = unit.team === ENEMY ? "#4a261e" : "#363940";
       ctx.fill();
       ctx.strokeStyle = colorAlpha(color, 0.4);
       ctx.stroke();
@@ -2431,7 +2431,7 @@
       ctx.save();
       ctx.rotate(angle);
       const stride = unit.moving ? Math.sin(performance.now() * 0.012 + unit.bobSeed) * 2 : 0;
-      ctx.strokeStyle = unit.team === ENEMY ? "#6c3025" : "#2a6050";
+      ctx.strokeStyle = unit.team === ENEMY ? "#6c3025" : "#464950";
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(-7, -2);
@@ -2439,7 +2439,7 @@
       ctx.moveTo(-7, 3);
       ctx.lineTo(-12, 9 - stride);
       ctx.stroke();
-      ctx.fillStyle = unit.team === ENEMY ? "#52271e" : "#1f4c3e";
+      ctx.fillStyle = unit.team === ENEMY ? "#52271e" : "#35383f";
       polygonPath(ctx, [[-9, -9], [5, -10], [11, -2], [8, 8], [-6, 8], [-11, 2]]);
       ctx.fill();
       ctx.strokeStyle = colorAlpha(color, 0.43);
@@ -2449,7 +2449,7 @@
       ctx.beginPath();
       ctx.arc(2, -2, 3, 0, TAU);
       ctx.fill();
-      ctx.strokeStyle = unit.team === ENEMY ? "#ad5441" : "#67d8b9";
+      ctx.strokeStyle = unit.team === ENEMY ? "#ad5441" : "#2389ff";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(1, -7);
@@ -2488,11 +2488,11 @@
     const glowPulse = 0.68 + Math.sin(t * 1.7 + node.variant) * 0.17;
     ctx.save();
     ctx.translate(node.x, node.y);
-    ctx.fillStyle = "rgba(0,5,4,.38)";
+    ctx.fillStyle = "rgba(0,3,10,.38)";
     ctx.beginPath();
     ctx.ellipse(7, 9, 40 * scale, 20 * scale, -0.15, 0, TAU);
     ctx.fill();
-    ctx.strokeStyle = `rgba(104, 235, 199, ${0.1 + ratio * 0.08})`;
+    ctx.strokeStyle = `rgba(35,137,255, ${0.1 + ratio * 0.08})`;
     ctx.setLineDash([3, 7]);
     ctx.beginPath();
     ctx.ellipse(0, 0, 35 * scale, 18 * scale, 0, 0, TAU);
@@ -2519,7 +2519,7 @@
       ctx.save();
       ctx.translate(shard.x, shard.y + rise);
       ctx.rotate(shard.lean);
-      ctx.shadowColor = "#69f4cf";
+      ctx.shadowColor = "#2389ff";
       ctx.shadowBlur = 8 * glowPulse;
       polygonPath(ctx, [
         [-size * 0.34, -size * 0.08],
@@ -2529,25 +2529,25 @@
         [-size * 0.23, size * 0.27],
       ]);
       const grad = ctx.createLinearGradient(0, -size, 0, size);
-      grad.addColorStop(0, "rgba(185,255,232,.92)");
-      grad.addColorStop(0.4, "rgba(90,229,192,.72)");
-      grad.addColorStop(1, "rgba(19,91,72,.7)");
+      grad.addColorStop(0, "rgba(35,137,255,.92)");
+      grad.addColorStop(0.4, "rgba(35,137,255,.72)");
+      grad.addColorStop(1, "rgba(58,61,68,.7)");
       ctx.fillStyle = grad;
       ctx.fill();
-      ctx.strokeStyle = "rgba(169,255,231,.45)";
+      ctx.strokeStyle = "rgba(35,137,255,.45)";
       ctx.lineWidth = 0.7;
       ctx.stroke();
       ctx.beginPath();
       ctx.moveTo(-size * 0.1, -size * 0.68);
       ctx.lineTo(-size * 0.02, size * 0.28);
-      ctx.strokeStyle = "rgba(225,255,245,.35)";
+      ctx.strokeStyle = "rgba(35,137,255,.35)";
       ctx.stroke();
       ctx.restore();
     });
     // A persistent ground glimmer identifies the resource node.
-    ctx.shadowColor = "#6ef7d1";
+    ctx.shadowColor = "#2389ff";
     ctx.shadowBlur = 15;
-    ctx.fillStyle = `rgba(115, 250, 213, ${0.25 * glowPulse})`;
+    ctx.fillStyle = `rgba(35,137,255, ${0.25 * glowPulse})`;
     ctx.beginPath();
     ctx.ellipse(0, 5, 31 * scale, 14 * scale, 0, 0, TAU);
     ctx.fill();
@@ -2568,7 +2568,7 @@
     ctx.translate(wreck.x, wreck.y);
     ctx.rotate(0.31);
     ctx.globalAlpha = 0.52;
-    ctx.fillStyle = "rgba(6, 7, 6, .78)";
+    ctx.fillStyle = "rgba(3,6,13, .78)";
     polygonPath(ctx, [
       [-wreck.radius * 0.8, wreck.radius * 0.3],
       [-wreck.radius * 0.5, -wreck.radius * 0.48],
@@ -2595,13 +2595,13 @@
       const node = getEntity(unit.order?.targetId);
       if (!node || node.dead) continue;
       const gradient = ctx.createLinearGradient(unit.x, unit.y, node.x, node.y);
-      gradient.addColorStop(0, "rgba(149,255,226,.74)");
-      gradient.addColorStop(0.55, "rgba(90,240,200,.45)");
-      gradient.addColorStop(1, "rgba(210,255,242,.7)");
+      gradient.addColorStop(0, "rgba(35,137,255,.74)");
+      gradient.addColorStop(0.55, "rgba(35,137,255,.45)");
+      gradient.addColorStop(1, "rgba(35,137,255,.7)");
       ctx.save();
       ctx.strokeStyle = gradient;
       ctx.lineWidth = 1 + Math.sin(performance.now() * 0.02 + unit.id) * 0.35;
-      ctx.shadowColor = "#76f4d0";
+      ctx.shadowColor = "#2389ff";
       ctx.shadowBlur = 8;
       ctx.beginPath();
       ctx.moveTo(unit.x, unit.y - 2);
@@ -2622,7 +2622,7 @@
     for (let i = 0; i < 48; i += 1) {
       const x = (i * 397 + Math.sin(t * 0.11 + i) * 55 + WORLD.width) % WORLD.width;
       const y = (i * 223 + Math.cos(t * 0.08 + i * 1.7) * 31 + WORLD.height) % WORLD.height;
-      ctx.fillStyle = i % 5 === 0 ? "rgba(213,199,144,.12)" : "rgba(134,236,204,.09)";
+      ctx.fillStyle = i % 5 === 0 ? "rgba(177,185,197,.12)" : "rgba(35,137,255,.09)";
       ctx.beginPath();
       ctx.arc(x, y, 0.8 + (i % 4) * 0.45, 0, TAU);
       ctx.fill();
@@ -2633,7 +2633,7 @@
   function drawPlacementGhost() {
     if (!game.placement) return;
     const placement = game.placement;
-    const color = placement.valid ? "#75f3d0" : "#ff7766";
+    const color = placement.valid ? "#2389ff" : "#ff7766";
     const def = BUILDING_DEFS[placement.kind];
     const pulse = 0.7 + Math.sin(performance.now() * 0.007) * 0.15;
     ctx.save();
@@ -2671,9 +2671,9 @@
 
     ctx.save();
     ctx.font = "500 10px Microsoft YaHei UI, sans-serif";
-    const label = placement.valid ? `${def.name} · ${def.cost} 晶能` : "部署位置受阻";
+    const label = placement.valid ? `${def.name} · ${def.cost} крист.` : "Место строительства занято";
     const width = ctx.measureText(label).width + 18;
-    ctx.fillStyle = "rgba(3, 14, 11, .92)";
+    ctx.fillStyle = "rgba(6,9,16, .92)";
     ctx.fillRect(placement.x - width / 2, placement.y + placement.radius * 0.75 + 13, width, 22);
     ctx.strokeStyle = colorAlpha(color, 0.4);
     ctx.strokeRect(placement.x - width / 2, placement.y + placement.radius * 0.75 + 13, width, 22);
@@ -2710,7 +2710,7 @@
         ctx.moveTo(projectile.prevX, projectile.prevY);
         ctx.lineTo(projectile.x, projectile.y);
         ctx.stroke();
-        ctx.fillStyle = "#e9fff8";
+        ctx.fillStyle = "#168bff";
         ctx.beginPath();
         ctx.arc(projectile.x, projectile.y, projectile.style === "phase" ? 3.4 : 2.2, 0, TAU);
         ctx.fill();
@@ -2774,15 +2774,15 @@
     const box = input.selectionBox;
     if (!box || box.width < 3 || box.height < 3) return;
     ctx.save();
-    ctx.fillStyle = "rgba(91, 240, 202, .07)";
-    ctx.strokeStyle = "rgba(118, 254, 218, .75)";
+    ctx.fillStyle = "rgba(35,137,255, .07)";
+    ctx.strokeStyle = "rgba(35,137,255, .75)";
     ctx.lineWidth = 1;
     ctx.setLineDash([5, 3]);
     ctx.fillRect(box.x, box.y, box.width, box.height);
     ctx.strokeRect(box.x + 0.5, box.y + 0.5, box.width, box.height);
     ctx.setLineDash([]);
     const corner = 10;
-    ctx.strokeStyle = "rgba(187, 255, 235, .9)";
+    ctx.strokeStyle = "rgba(35,137,255, .9)";
     ctx.beginPath();
     ctx.moveTo(box.x, box.y + corner);
     ctx.lineTo(box.x, box.y);
@@ -2805,7 +2805,7 @@
     const shakeX = (Math.random() - 0.5) * game.shake;
     const shakeY = (Math.random() - 0.5) * game.shake;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#06100e";
+    ctx.fillStyle = "#090c13";
     ctx.fillRect(0, 0, cssWidth, cssHeight);
     ctx.save();
     ctx.translate(cssWidth / 2 + shakeX, cssHeight / 2 + shakeY);
@@ -2817,7 +2817,7 @@
 
     // The central route gets an almost invisible moving stream of energy.
     ctx.save();
-    ctx.strokeStyle = `rgba(135, 232, 198, ${0.03 + Math.sin(time * 0.5) * 0.01})`;
+    ctx.strokeStyle = `rgba(35,137,255, ${0.03 + Math.sin(time * 0.5) * 0.01})`;
     ctx.lineWidth = 2;
     ctx.setLineDash([15, 34]);
     ctx.lineDashOffset = -time * 21;
@@ -2883,25 +2883,25 @@
     const sx = width / WORLD.width;
     const sy = height / WORLD.height;
     minimapCtx.save();
-    minimapCtx.fillStyle = "rgba(177, 227, 208, .12)";
+    minimapCtx.fillStyle = "rgba(35,137,255, .12)";
     for (let x = 32; x < width; x += 33) minimapCtx.fillRect(x, 0, 1, height);
     for (let y = 18; y < height; y += 28) minimapCtx.fillRect(0, y, width, 1);
     minimapCtx.restore();
 
     for (const node of game.resources) {
       if (node.dead) continue;
-      minimapCtx.fillStyle = "rgba(112, 245, 211, .72)";
+      minimapCtx.fillStyle = "rgba(35,137,255, .72)";
       minimapCtx.fillRect(node.x * sx - 1.5, node.y * sy - 1.5, 3, 3);
     }
     for (const building of game.buildings) {
       if (building.dead) continue;
-      minimapCtx.fillStyle = building.selected ? "#d8fff3" : teamColor(building.team);
+      minimapCtx.fillStyle = building.selected ? "#168bff" : teamColor(building.team);
       const size = building.kind === "core" || building.kind === "enemyCore" ? 5 : 3;
       minimapCtx.fillRect(building.x * sx - size / 2, building.y * sy - size / 2, size, size);
     }
     for (const unit of game.units) {
       if (unit.dead) continue;
-      minimapCtx.fillStyle = unit.selected ? "#dcfff5" : teamColor(unit.team);
+      minimapCtx.fillStyle = unit.selected ? "#168bff" : teamColor(unit.team);
       const size = unit.selected ? 2.4 : 1.6;
       minimapCtx.fillRect(unit.x * sx - size / 2, unit.y * sy - size / 2, size, size);
     }
@@ -2912,10 +2912,10 @@
     const top = clamp((camera.y - viewHeight / 2) * sy, 0, height);
     const right = clamp((camera.x + viewWidth / 2) * sx, 0, width);
     const bottom = clamp((camera.y + viewHeight / 2) * sy, 0, height);
-    minimapCtx.strokeStyle = "rgba(202, 255, 238, .68)";
+    minimapCtx.strokeStyle = "rgba(35,137,255, .68)";
     minimapCtx.lineWidth = 1;
     minimapCtx.strokeRect(left + 0.5, top + 0.5, Math.max(3, right - left), Math.max(3, bottom - top));
-    minimapCtx.strokeStyle = "rgba(2, 10, 8, .7)";
+    minimapCtx.strokeStyle = "rgba(4,7,14, .7)";
     minimapCtx.strokeRect(0.5, 0.5, width - 1, height - 1);
   }
 
@@ -2948,7 +2948,7 @@
     const incomeRate = game.elapsed > 1
       ? Math.round(game.income * (60 / Math.min(60, game.elapsed)))
       : 0;
-    ui.income.textContent = `+${incomeRate}/min`;
+    ui.income.textContent = `+${incomeRate}/мин`;
     ui.wave.textContent = formatTime(game.nextWave);
     ui.zoomValue.textContent = `${Math.round(camera.zoom * 100)}%`;
 
@@ -2959,8 +2959,8 @@
       bar.classList.toggle("is-active", index < activeBars);
       bar.classList.toggle("is-danger", game.nextWave <= 9 && index < activeBars);
     });
-    ui.threatLabel.textContent = game.nextWave <= 9 ? "迫近" : game.nextWave <= 20 ? "警戒" : "低";
-    ui.threatLabel.style.color = game.nextWave <= 9 ? "#ff7866" : game.nextWave <= 20 ? "#d6b978" : "#78a494";
+    ui.threatLabel.textContent = game.nextWave <= 9 ? "Критическая" : game.nextWave <= 20 ? "Повышенная" : "Низкая";
+    ui.threatLabel.style.color = game.nextWave <= 9 ? "#ff7866" : game.nextWave <= 20 ? "#ee965a" : "#8d9097";
 
     const objectives = {
       barracks: { current: barracksAlive ? 1 : 0, total: 1 },
@@ -2978,8 +2978,8 @@
       row.querySelector("em").textContent = `${data.current}/${data.total}`;
     });
     ui.missionTitle.textContent = game.objectives.army
-      ? "摧毁腐化母巢"
-      : barracksAlive ? "集结反击部队" : "建立前线节点";
+      ? "Уничтожьте улей скверны"
+      : barracksAlive ? "Соберите силы для контратаки" : "Создайте передовую базу";
 
     const queueSignature = primary?.category === "building"
       ? `${primary.queue.join(",")}-${Math.floor(primary.queueProgress * 5)}`
@@ -3030,18 +3030,18 @@
 
     if (!primary) {
       ui.selectionPortrait.innerHTML = ICONS.core;
-      ui.selectionPortrait.style.color = "rgba(110, 155, 140, .42)";
-      ui.selectionName.textContent = "战术链路待命";
-      ui.selectionRole.textContent = "选择单位或建筑查看可用指令";
+      ui.selectionPortrait.style.color = "rgba(127,135,147, .42)";
+      ui.selectionName.textContent = "Тактическая связь готова";
+      ui.selectionRole.textContent = "Выберите бойца или здание для просмотра команд";
       ui.selectionTier.textContent = "—";
       ui.selectionHealth.style.width = "0%";
       ui.selectionHp.textContent = "—";
-      ui.selectionStatLabel.firstChild.textContent = "编制 ";
+      ui.selectionStatLabel.firstChild.textContent = "Лимит ";
       ui.selectionStat.textContent = `${calculateSupply(PLAYER)} / ${calculateSupplyCap(PLAYER)}`;
       ui.selectionCount.textContent = "00";
-      ui.selectionList.innerHTML = `<div class="command-empty" style="grid-column:1/-1;min-height:99px;font-size:7px;text-align:center">未选择作战单位</div>`;
-      ui.commandHint.textContent = "选择单位或建筑以查看可用指令";
-      ui.commandGrid.innerHTML = `<div class="command-empty">左键选择单位 · 拖动可框选</div>`;
+      ui.selectionList.innerHTML = `<div class="command-empty" style="grid-column:1/-1;min-height:99px;font-size:7px;text-align:center">Войска не выбраны</div>`;
+      ui.commandHint.textContent = "Выберите бойца или здание для просмотра команд";
+      ui.commandGrid.innerHTML = `<div class="command-empty">ЛКМ — выбор · перетаскивание — рамка</div>`;
       return;
     }
 
@@ -3051,19 +3051,19 @@
     ui.selectionPortrait.innerHTML = icon;
     ui.selectionPortrait.style.color = teamColor(primary.team);
     ui.selectionName.textContent = primary.name;
-    ui.selectionRole.textContent = primary.role || def?.role || "中立目标";
+    ui.selectionRole.textContent = primary.role || def?.role || "Нейтральная цель";
     ui.selectionTier.textContent = def?.tier || "—";
     const hpRatio = clamp(primary.hp / primary.maxHp, 0, 1);
     ui.selectionHealth.style.width = `${hpRatio * 100}%`;
     ui.selectionHealth.style.background = hpRatio < 0.35 ? "#f0ad63" : teamColor(primary.team);
     ui.selectionHp.textContent = `${Math.ceil(primary.hp)} / ${primary.maxHp}`;
-    ui.selectionStatLabel.firstChild.textContent = `${def?.statLabel || "状态"} `;
+    ui.selectionStatLabel.firstChild.textContent = `${def?.statLabel || "Состояние"} `;
     if (primary.underConstruction) {
       ui.selectionStat.textContent = `${Math.round(primary.progress * 100)}%`;
     } else if (primary.category === "unit" && primary.kind === "worker") {
       ui.selectionStat.textContent = String(primary.carry || 0);
     } else if (primary.category === "building" && primary.queue.length) {
-      ui.selectionStat.textContent = `队列 ${primary.queue.length}`;
+      ui.selectionStat.textContent = `Очередь ${primary.queue.length}`;
     } else {
       ui.selectionStat.textContent = String(def?.stat ?? "—");
     }
@@ -3083,25 +3083,25 @@
         `;
       }).join("");
     } else {
-      ui.selectionList.innerHTML = `<div class="command-empty" style="grid-column:1/-1;min-height:99px;font-size:7px">无作战编组</div>`;
+      ui.selectionList.innerHTML = `<div class="command-empty" style="grid-column:1/-1;min-height:99px;font-size:7px">Нет боевой группы</div>`;
     }
 
     const commands = isPlayer ? getAvailableCommands(primary) : [];
     if (!commands.length) {
-      ui.commandHint.textContent = isPlayer ? "当前目标没有可调用指令" : "中立 / 敌方目标仅可观察";
-      ui.commandGrid.innerHTML = `<div class="command-empty">${primary.underConstruction ? "建筑正在施工 · 选择拓荒者继续建造" : "无可执行指令"}</div>`;
+      ui.commandHint.textContent = isPlayer ? "Для этой цели нет доступных команд" : "Нейтральные и вражеские цели доступны только для наблюдения";
+      ui.commandGrid.innerHTML = `<div class="command-empty">${primary.underConstruction ? "Идёт строительство · выберите инженера для продолжения" : "Нет доступных команд"}</div>`;
       return;
     }
 
     if (primary.category === "building" && primary.queue.length) {
       const queueKind = UNIT_DEFS[primary.queue[0]];
-      ui.commandHint.textContent = `队列 ${primary.queue.length}/5 · ${queueKind.name} ${Math.round(primary.queueProgress / queueKind.buildTime * 100)}%`;
+      ui.commandHint.textContent = `Очередь ${primary.queue.length}/5 · ${queueKind.name} ${Math.round(primary.queueProgress / queueKind.buildTime * 100)}%`;
     } else if (primary.kind === "worker") {
-      ui.commandHint.textContent = "B 兵营 · H 栖息舱 · T 炮塔 · E 采集";
+      ui.commandHint.textContent = "B Казарма · H Жилой модуль · T Турель · E Добыча";
     } else if (primary.category === "unit") {
-      ui.commandHint.textContent = "Q 攻击移动 · S 停止 · H 坚守";
+      ui.commandHint.textContent = "Q Наступление · S Стоп · H Удерживать";
     } else {
-      ui.commandHint.textContent = "右键设置集结点 · 点击指令生产";
+      ui.commandHint.textContent = "ПКМ — точка сбора · команда — подготовка войск";
     }
 
     ui.commandGrid.innerHTML = commands.map((command) => {
@@ -3142,65 +3142,65 @@
       );
       commands.push({
         id: "attackmove",
-        label: "攻击移动",
+        label: "Наступление",
         hotkey: "Q",
         icon: "attackmove",
-        meta: "沿途索敌",
-        description: "单位移动到目标区域，并自动攻击路线上发现的所有敌人。",
+        meta: "Атака по пути",
+        description: "Войска движутся к указанной области и атакуют всех врагов на пути.",
         disabled: false,
       });
       commands.push({
         id: "stop",
-        label: "停止",
+        label: "Стоп",
         hotkey: "S",
         icon: "stop",
-        meta: "中断行动",
-        description: "中断当前移动、采集或攻击行动，单位将留在原地。",
+        meta: "Прервать приказ",
+        description: "Прервать движение, добычу или атаку. Боец останется на месте.",
       });
       if (primary.kind === "worker") {
         commands.push({
           id: "gather",
-          label: "自动采集",
+          label: "Автодобыча",
           hotkey: "E",
           icon: "gather",
-          meta: "最近晶矿",
-          description: "让所有选中的拓荒者前往最近的晶体矿脉，并自动往返交付。",
+          meta: "Ближайшие кристаллы",
+          description: "Отправить всех выбранных инженеров к ближайшим кристаллам с автоматической доставкой на базу.",
         });
         commands.push({
           id: "build:barracks",
-          label: "折跃兵营",
+          label: "Казарма",
           hotkey: "B",
           icon: "barracks",
-          meta: "200 晶能",
-          description: "训练长弓手与重装守卫。需要选择至少一名拓荒者。",
+          meta: "200 крист.",
+          description: "Подготовка стрелков и гвардейцев. Для строительства выберите хотя бы одного инженера.",
           disabled: game.crystals < BUILDING_DEFS.barracks.cost,
         });
         commands.push({
           id: "build:habitat",
-          label: "生态栖息舱",
+          label: "Жилой модуль",
           hotkey: "H",
           icon: "habitat",
-          meta: "110 晶能",
-          description: "完成后永久提升 6 点舰队编制。人口接近上限时尽早部署。",
+          meta: "110 крист.",
+          description: "После постройки увеличивает лимит войск на 6. Стройте заранее, если лимит почти достигнут.",
           disabled: game.crystals < BUILDING_DEFS.habitat.cost,
         });
         commands.push({
           id: "build:turret",
-          label: "相位炮塔",
+          label: "Фазовая турель",
           hotkey: "T",
           icon: "turret",
-          meta: "150 晶能",
-          description: "自动索敌的防御建筑，适合保护采集路线与基地侧翼。",
+          meta: "150 крист.",
+          description: "Автоматическая оборонительная турель для защиты путей добычи и флангов базы.",
           disabled: game.crystals < BUILDING_DEFS.turret.cost,
         });
       } else {
         commands.push({
           id: "hold",
-          label: "坚守阵地",
+          label: "Удерживать",
           hotkey: "H",
           icon: "hold",
-          meta: "原地警戒",
-          description: "单位不会追击目标，只攻击射程内的敌人。适合守住狭窄通道。",
+          meta: "Оборона позиции",
+          description: "Не преследовать цели, атаковать только врагов в радиусе огня. Подходит для обороны узких проходов.",
         });
       }
       return commands;
@@ -3208,10 +3208,10 @@
 
     if (primary.category === "building" && !primary.underConstruction) {
       if (primary.kind === "core") {
-        commands.push(makeTrainCommand("worker", "训练拓荒者", "Z", 328));
+        commands.push(makeTrainCommand("worker", "Подготовить инженера", "Z", 328));
       } else if (primary.kind === "barracks") {
-        commands.push(makeTrainCommand("ranger", "长弓手", "R", 234));
-        commands.push(makeTrainCommand("guard", "重装守卫", "G", 390));
+        commands.push(makeTrainCommand("ranger", "Стрелок", "R", 234));
+        commands.push(makeTrainCommand("guard", "Гвардеец", "G", 390));
       }
     }
 
@@ -3221,17 +3221,17 @@
       const queueFull = primary.queue.length >= 5;
       const enoughSupply = supplyUsed + queued + def.supply <= supplyCap;
       let reason = "";
-      if (game.crystals < def.cost) reason = `晶能不足 · 需要 ${def.cost}`;
-      else if (!enoughSupply) reason = `编制不足 · 需要 ${def.supply} 点编制`;
-      else if (queueFull) reason = "生产队列已满";
+      if (game.crystals < def.cost) reason = `Недостаточно кристаллов · нужно ${def.cost}`;
+      else if (!enoughSupply) reason = `Недостаточно места · нужно ${def.supply} ед. лимита`;
+      else if (queueFull) reason = "Очередь подготовки заполнена";
       return {
         id: `train:${kind}`,
         trainKind: kind,
         label,
         hotkey,
         icon: kind,
-        meta: `${def.cost} 晶能 · ${def.supply}编制`,
-        description: reason || `花费 ${def.cost} 晶能训练${def.name}。用时 ${def.buildTime} 秒，占用 ${def.supply} 点编制。`,
+        meta: `${def.cost} крист. · ${def.supply} лимит`,
+        description: reason || `Стоимость: ${def.cost} крист. Подготовка: ${def.name}. Время: ${def.buildTime} с. Лимит: ${def.supply}.`,
         disabled: Boolean(reason),
         shortcutCode,
       };
@@ -3257,7 +3257,7 @@
           unit.moving = false;
         });
       playSound("command");
-      toast("作战单位已停止行动", "default", 1500);
+      toast("Войска остановлены", "default", 1500);
       uiSignature = "";
       return;
     }
@@ -3270,7 +3270,7 @@
           unit.moving = false;
         });
       playSound("command");
-      toast("单位进入坚守状态", "default", 1500);
+      toast("Войска удерживают позицию", "default", 1500);
       uiSignature = "";
       return;
     }
@@ -3284,8 +3284,8 @@
       });
       playSound("order");
       const markerNode = nearestResource(primary);
-      if (markerNode) createTargetMarker(markerNode.x, markerNode.y, "#7bf6d5");
-      updateTip("拓荒者会自动寻找最近的晶体矿脉，往返采集无需重复指令。");
+      if (markerNode) createTargetMarker(markerNode.x, markerNode.y, "#2389ff");
+      updateTip("Инженеры находят ближайшие кристаллы и доставляют их автоматически. Повторять приказ не нужно.");
       uiSignature = "";
       return;
     }
@@ -3304,29 +3304,29 @@
     const def = UNIT_DEFS[kind];
     if (!def) return;
     if (building.queue.length >= 5) {
-      toast("生产队列已满", "warning");
+      toast("Очередь подготовки заполнена", "warning");
       playSound("error");
       return;
     }
     const expectedSource = def.source === "core" ? "core" : "barracks";
     if (building.kind !== expectedSource) {
-      toast("该建筑无法生产此单位", "warning");
+      toast("Это здание не может подготовить такого бойца", "warning");
       playSound("error");
       return;
     }
     if (calculateSupply(PLAYER) + calculateQueuedSupply(PLAYER) + def.supply > calculateSupplyCap(PLAYER)) {
-      toast("舰队编制不足，请建造生态栖息舱", "warning", 3000);
+      toast("Лимит войск исчерпан · постройте жилой модуль", "warning", 3000);
       playSound("error");
       return;
     }
     if (!spendCrystals(def.cost)) {
-      toast(`晶能不足 · 还需要 ${def.cost - game.crystals}`, "warning");
+      toast(`Недостаточно кристаллов · не хватает ${def.cost - game.crystals}`, "warning");
       playSound("error");
       return;
     }
     building.queue.push(kind);
     playSound("queue");
-    toast(`${def.name}已加入生产队列`, "default", 1700);
+    toast(`${def.name}: добавлен в очередь подготовки`, "default", 1700);
     updateHud(true);
   }
 
@@ -3609,7 +3609,7 @@
       if (game.started) startAmbient();
       playSound("command");
     }
-    toast(game.muted ? "声音已关闭" : "声音已开启", "default", 1400);
+    toast(game.muted ? "Звук выключен" : "Звук включён", "default", 1400);
   }
 
   // ------------------------------------------------------------
@@ -3843,7 +3843,7 @@
       selectEntities([target], false);
     } else {
       selectEntities([target], false);
-      toast(target.category === "resource" ? `星壤晶体 · 剩余 ${target.amount}` : `${target.name} · 敌对目标`, "default", 1800);
+      toast(target.category === "resource" ? `Кристаллы · осталось ${target.amount}` : `${target.name} · вражеская цель`, "default", 1800);
     }
 
     input.lastClick = { at: now, id: target.id, kind: target.kind };
@@ -3924,7 +3924,7 @@
   function saveGroup(number) {
     if (!game.selected.length) return;
     game.groups[number] = game.selected.filter((entity) => !entity.dead).map((entity) => entity.id);
-    toast(`作战编组 ${number} 已保存`, "default", 1400);
+    toast(`Боевая группа ${number} сохранена`, "default", 1400);
     playSound("command");
   }
 

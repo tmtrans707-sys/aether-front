@@ -1,26 +1,27 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ru" translate="no">
 <head>
   <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07110f">
-  <meta name="description" content="Aether Front is a polished, dependency-free real-time strategy game built with JavaScript and Canvas.">
-  <meta property="og:title" content="Aether Front · 星壤前线">
-  <meta property="og:description" content="Gather aether, build a strike force, and destroy the corruption core before it consumes the frontier.">
+  <meta name="theme-color" content="#0d0d11">
+  <meta name="description" content="TCD Strategy — стратегия в реальном времени. Добывайте ресурсы, стройте базу и командуйте войсками прямо в браузере.">
+  <meta property="og:title" content="TCD Strategy">
+  <meta property="og:description" content="Добывайте кристаллы, собирайте армию и уничтожьте вражеское гнездо.">
   <meta property="og:type" content="website">
-  <title>Aether Front · 星壤前线</title>
+  <title>TCD Strategy</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="gameCanvas" aria-label="星壤前线游戏战场"></canvas>
+  <canvas id="gameCanvas" aria-label="Поле боя TCD Strategy"></canvas>
   <div class="screen-grade" aria-hidden="true"></div>
   <div class="corner-mark corner-mark--tl" aria-hidden="true"></div>
   <div class="corner-mark corner-mark--tr" aria-hidden="true"></div>
 
   <main id="gameHud" class="game-hud is-hidden" aria-hidden="true">
     <header class="topbar">
-      <section class="brand-lockup" aria-label="游戏名称">
+      <section class="brand-lockup" aria-label="Название игры">
         <div class="brand-sigil" aria-hidden="true">
           <svg viewBox="0 0 48 48">
             <path d="M24 3 41 13v22L24 45 7 35V13Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
@@ -30,12 +31,12 @@
           </svg>
         </div>
         <div>
-          <div class="brand-name">星壤前线</div>
-          <div class="brand-sub">AETHER FRONT <span>/</span> 远征 07</div>
+          <div class="brand-name">TCD Strategy</div>
+          <div class="brand-sub">ТАКТИКА <span>/</span> Экспедиция 07</div>
         </div>
       </section>
 
-      <section class="resource-rail" aria-label="资源状态">
+      <section class="resource-rail" aria-label="Ресурсы">
         <div class="resource-chip resource-chip--crystal">
           <span class="resource-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
@@ -44,10 +45,10 @@
             </svg>
           </span>
           <span class="resource-copy">
-            <span class="resource-label">晶能</span>
+            <span class="resource-label">Кристаллы</span>
             <strong id="crystalValue">480</strong>
           </span>
-          <span id="incomeValue" class="resource-rate">+0/min</span>
+          <span id="incomeValue" class="resource-rate">+0/мин</span>
         </div>
         <div class="resource-chip">
           <span class="resource-icon" aria-hidden="true">
@@ -58,119 +59,119 @@
             </svg>
           </span>
           <span class="resource-copy">
-            <span class="resource-label">舰队编制</span>
+            <span class="resource-label">Войска</span>
             <strong><span id="supplyValue">4</span><em>/</em><span id="supplyCap">10</span></strong>
           </span>
         </div>
         <div class="resource-chip resource-chip--time">
           <span class="resource-copy">
-            <span class="resource-label">任务时间</span>
+            <span class="resource-label">Время миссии</span>
             <strong id="timeValue">00:00</strong>
           </span>
         </div>
       </section>
 
       <section class="top-actions">
-        <button id="soundButton" class="icon-button" type="button" aria-label="切换声音" title="切换声音 (M)">
+        <button id="soundButton" class="icon-button" type="button" aria-label="Переключить звук" title="Переключить звук (M)">
           <svg class="sound-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5-1.8a7 7 0 0 1 0 9.6M19 4.6a11 11 0 0 1 0 14.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           <svg class="sound-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 1 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         </button>
-        <button id="pauseButton" class="icon-button" type="button" aria-label="暂停游戏" title="暂停 (P)">
+        <button id="pauseButton" class="icon-button" type="button" aria-label="Приостановить игру" title="Пауза (P)">
           <svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
         </button>
-        <button id="helpButton" class="icon-button" type="button" aria-label="显示操作帮助" title="操作帮助 (F1)">
+        <button id="helpButton" class="icon-button" type="button" aria-label="Открыть справку" title="Справка (F1)">
           <span>?</span>
         </button>
       </section>
     </header>
 
     <aside class="mission-stack">
-      <div class="mission-kicker"><span class="pulse-dot"></span> 当前行动</div>
-      <div class="mission-title" id="missionTitle">肃清腐化巢群</div>
+      <div class="mission-kicker"><span class="pulse-dot"></span> Текущая операция</div>
+      <div class="mission-title" id="missionTitle">Уничтожить гнездо</div>
       <div class="mission-meta">
-        <span>区域 <b>裂隙盆地 · 07</b></span>
-        <span>天气 <b>晶尘风暴</b></span>
+        <span>Район <b>Котловина Разлома · 07</b></span>
+        <span>Погода <b>Кристальная буря</b></span>
       </div>
       <div class="objective-list" id="objectiveList">
-        <div class="objective" data-objective="barracks"><span class="objective-node"></span><span>建立一座折跃兵营</span><em>0/1</em></div>
-        <div class="objective" data-objective="army"><span class="objective-node"></span><span>集结 6 名战斗单位</span><em>0/6</em></div>
-        <div class="objective" data-objective="core"><span class="objective-node"></span><span>摧毁敌方母巢</span><em>0/1</em></div>
+        <div class="objective" data-objective="barracks"><span class="objective-node"></span><span>Построить казарму</span><em>0/1</em></div>
+        <div class="objective" data-objective="army"><span class="objective-node"></span><span>Собрать 6 бойцов</span><em>0/6</em></div>
+        <div class="objective" data-objective="core"><span class="objective-node"></span><span>Уничтожить вражеское гнездо</span><em>0/1</em></div>
       </div>
     </aside>
 
     <aside class="threat-panel">
       <div class="threat-heading">
-        <span>敌群活跃度</span>
-        <b id="threatLabel">低</b>
+        <span>Активность врага</span>
+        <b id="threatLabel">Низкая</b>
       </div>
       <div class="threat-bars" id="threatBars">
         <i class="is-active"></i><i></i><i></i><i></i><i></i><i></i>
       </div>
-      <div class="threat-foot"><span>下一次袭击</span><b id="nextWaveValue">00:32</b></div>
+      <div class="threat-foot"><span>Следующая атака</span><b id="nextWaveValue">00:32</b></div>
     </aside>
 
     <div id="toastStack" class="toast-stack" aria-live="polite"></div>
     <div id="tipRail" class="tip-rail">
-      <span class="tip-key">提示</span>
-      <span id="tipText">拖动鼠标框选单位，右键移动或攻击。</span>
-      <button id="tipClose" type="button" aria-label="关闭提示">×</button>
+      <span class="tip-key">Совет</span>
+      <span id="tipText">Выделяйте войска рамкой. Правая кнопка — движение или атака.</span>
+      <button id="tipClose" type="button" aria-label="Закрыть подсказку">×</button>
     </div>
 
-    <section id="commandDock" class="command-dock" aria-label="选中单位与指令">
+    <section id="commandDock" class="command-dock" aria-label="Выбранные войска и приказы">
       <div class="selection-summary">
         <div class="portrait-frame">
           <div id="selectionPortrait" class="portrait-art"></div>
           <span id="selectionTier" class="portrait-tier">I</span>
         </div>
         <div class="selection-copy">
-          <div id="selectionName" class="selection-name">拓荒者</div>
-          <div id="selectionRole" class="selection-role">工程单位 · 采集 / 建造</div>
+          <div id="selectionName" class="selection-name">Инженер</div>
+          <div id="selectionRole" class="selection-role">Инженер · добыча / стройка</div>
           <div class="mini-health"><i id="selectionHealth"></i></div>
           <div class="selection-stats">
-            <span>生命 <b id="selectionHp">100 / 100</b></span>
-            <span id="selectionStatLabel">载能 <b id="selectionStat">8</b></span>
+            <span>Здоровье <b id="selectionHp">100 / 100</b></span>
+            <span id="selectionStatLabel">Груз <b id="selectionStat">8</b></span>
           </div>
         </div>
         <div id="selectionCount" class="selection-count">04</div>
       </div>
 
       <div class="unit-strip-wrap">
-        <div class="dock-section-label"><span>作战编组</span><small>SHIFT 追加选择</small></div>
+        <div class="dock-section-label"><span>Отряд</span><small>SHIFT добавить к выбору</small></div>
         <div id="selectionList" class="selection-list"></div>
       </div>
 
       <div class="command-section">
         <div class="dock-section-label">
-          <span>战术指令</span>
-          <small id="commandHint">选择单位以查看可用指令</small>
+          <span>Приказы</span>
+          <small id="commandHint">Выберите войска для приказа</small>
         </div>
-        <div id="commandGrid" class="command-grid" role="group" aria-label="战术指令"></div>
+        <div id="commandGrid" class="command-grid" role="group" aria-label="Приказы"></div>
       </div>
       <div id="commandTooltip" class="command-tooltip" aria-hidden="true"></div>
     </section>
 
     <aside class="minimap-panel">
       <div class="minimap-head">
-        <span><i class="live-dot"></i>战术投影</span>
-        <small>裂隙盆地</small>
+        <span><i class="live-dot"></i>Тактическая карта</span>
+        <small>Котловина Разлома</small>
       </div>
-      <canvas id="minimapCanvas" width="260" height="154" aria-label="小地图"></canvas>
+      <canvas id="minimapCanvas" width="260" height="154" aria-label="Мини-карта"></canvas>
       <div class="minimap-scan" aria-hidden="true"></div>
       <div class="minimap-foot">
-        <span><kbd>Space</kbd> 返回母舰</span>
+        <span><kbd>Пробел</kbd> К базе</span>
         <span id="zoomValue">100%</span>
       </div>
     </aside>
 
     <div class="control-hints">
-      <span><kbd>WASD</kbd> 移动视野</span>
-      <span><kbd>Q</kbd> 攻击移动</span>
-      <span><kbd>Ctrl</kbd> + <kbd>1-9</kbd> 编队</span>
+      <span><kbd>WASD</kbd> Обзор</span>
+      <span><kbd>Q</kbd> Атака с ходу</span>
+      <span><kbd>Ctrl</kbd> + <kbd>1-9</kbd> Отряды</span>
     </div>
 
     <div id="placementHint" class="placement-hint">
       <span class="placement-icon">+</span>
-      <div><b>部署建筑</b><small>左键确认 · 右键或 ESC 取消</small></div>
+      <div><b>Разместить здание</b><small>Левая кнопка — строить · правая или Esc — отмена</small></div>
     </div>
   </main>
 
@@ -181,46 +182,46 @@
 
     <div class="intro-shell">
       <header class="intro-header">
-        <div class="intro-eyebrow"><i></i> AETHER FRONT // TACTICAL OPERATIONS</div>
-        <h1><span>星壤</span>前线</h1>
-        <div class="intro-en">AETHER FRONT</div>
-        <p>坠落在裂隙盆地之后，你是最后一座远征母舰的指挥官。<br>采集晶能，重建兵营，在腐化巢群吞没星门之前将其摧毁。</p>
+        <div class="intro-eyebrow"><i></i> ТАКТИЧЕСКАЯ ОПЕРАЦИЯ // 07</div>
+        <h1><span>TCD</span> Strategy</h1>
+        <div class="intro-en">ЭКСПЕДИЦИЯ</div>
+        <p>После крушения в Котловине Разлома вы командуете последней базой экспедиции.<br>Добывайте кристаллы, стройте казармы и уничтожьте гнездо, пока враг не захватил звёздные врата.</p>
       </header>
 
       <div class="intro-grid">
         <section class="briefing-card">
           <div class="panel-corner panel-corner--a"></div>
           <div class="panel-corner panel-corner--b"></div>
-          <div class="briefing-label"><span>作战简报</span><b>OP. 07-A</b></div>
+          <div class="briefing-label"><span>Брифинг</span><b>ОП. 07-А</b></div>
           <div class="briefing-body">
             <div class="sector-map" aria-hidden="true">
               <svg viewBox="0 0 320 130">
                 <defs>
                   <linearGradient id="routeGlow" x1="0" x2="1">
-                    <stop offset="0" stop-color="#65f6d2"/>
-                    <stop offset=".55" stop-color="#d6b978"/>
+                    <stop offset="0" stop-color="#2389ff"/>
+                    <stop offset=".55" stop-color="#2389ff"/>
                     <stop offset="1" stop-color="#ff6b5f"/>
                   </linearGradient>
                 </defs>
-                <g fill="none" stroke="#4b6a61" stroke-width=".6" opacity=".55">
+                <g fill="none" stroke="#626770" stroke-width=".6" opacity=".55">
                   <path d="M18 106 59 34l52 17 25-31 64 58 45-52 57 48"/>
                   <path d="M15 70l54-14 33 46 48-27 55 33 41-49 61 24"/>
                   <path d="m61 34-9 72M186 34l3 74M284 26l18 68"/>
                 </g>
                 <path d="M65 74C115 29 195 30 261 73" fill="none" stroke="url(#routeGlow)" stroke-width="1.4" stroke-dasharray="4 5"/>
-                <circle cx="65" cy="74" r="14" fill="#52e3c05c"/>
-                <circle cx="65" cy="74" r="6" fill="#72f7d1"/>
+                <circle cx="65" cy="74" r="14" fill="#2389ff5c"/>
+                <circle cx="65" cy="74" r="6" fill="#2389ff"/>
                 <circle cx="261" cy="73" r="17" fill="#ff60494d"/>
                 <circle cx="261" cy="73" r="8" fill="#ff7b69"/>
                 <path d="M261 55v38M242 73h38" stroke="#ff7b69" stroke-width=".8" opacity=".8"/>
-                <text x="54" y="102" fill="#8ab5a9" font-size="6" letter-spacing="1">母舰信标</text>
-                <text x="245" y="102" fill="#c98b82" font-size="6" letter-spacing="1">腐化巢群</text>
+                <text x="54" y="102" fill="#adb2bb" font-size="6" letter-spacing="1">Маяк базы</text>
+                <text x="245" y="102" fill="#c98b82" font-size="6" letter-spacing="1">Гнездо врага</text>
               </svg>
             </div>
             <div class="briefing-facts">
-              <span>任务类型 <b>基地攻防</b></span>
-              <span>预计时长 <b>8–12 分钟</b></span>
-              <span>指挥模式 <b>单人战术</b></span>
+              <span>Задача <b>Оборона базы</b></span>
+              <span>Длительность <b>8–12 минут</b></span>
+              <span>Режим <b>Одиночный</b></span>
             </div>
           </div>
         </section>
@@ -228,58 +229,58 @@
         <section class="difficulty-card">
           <div class="difficulty-head">
             <div>
-              <span class="small-label">威胁协议</span>
-              <h2>选择作战难度</h2>
+              <span class="small-label">Уровень угрозы</span>
+              <h2>Выберите сложность</h2>
             </div>
             <div id="difficultyCode" class="difficulty-code">02</div>
           </div>
-          <div id="difficultyOptions" class="difficulty-options" role="radiogroup" aria-label="游戏难度">
+          <div id="difficultyOptions" class="difficulty-options" role="radiogroup" aria-label="Сложность игры">
             <button type="button" data-difficulty="cadet" role="radio" aria-checked="false">
-              <span>01</span><b>新兵</b><small>较慢的敌袭节奏</small>
+              <span>01</span><b>Новичок</b><small>Редкие атаки</small>
             </button>
             <button type="button" data-difficulty="veteran" class="is-selected" role="radio" aria-checked="true">
-              <span>02</span><b>老兵</b><small>标准战术压力</small>
+              <span>02</span><b>Ветеран</b><small>Обычные атаки</small>
             </button>
             <button type="button" data-difficulty="nightmare" role="radio" aria-checked="false">
-              <span>03</span><b>梦魇</b><small>高频敌袭与强韧敌军</small>
+              <span>03</span><b>Кошмар</b><small>Частые атаки, сильный враг</small>
             </button>
           </div>
           <div class="difficulty-readout">
-            <span>预计压力 <i id="pressureBars"><b></b><b></b><b></b></i></span>
-            <span>协议奖励 <b id="protocolReward">战术档案 × 1.25</b></span>
+            <span>Нагрузка <i id="pressureBars"><b></b><b></b><b></b></i></span>
+            <span>Награда <b id="protocolReward">Архив × 1,25</b></span>
           </div>
         </section>
       </div>
 
       <div class="intro-actions">
         <div class="control-brief">
-          <div><kbd>左键</kbd><span>选择 / 下达指令</span></div>
-          <div><kbd>右键</kbd><span>移动 / 攻击 / 采集</span></div>
-          <div><kbd>WASD</kbd><span>移动战术视野</span></div>
+          <div><kbd>Левая кнопка</kbd><span>Выбор / приказ</span></div>
+          <div><kbd>Правая кнопка</kbd><span>Движение / атака / добыча</span></div>
+          <div><kbd>WASD</kbd><span>Обзор поля боя</span></div>
         </div>
         <button id="startButton" class="start-button" type="button">
           <span class="start-button-glint"></span>
           <span class="button-index">01</span>
-          <span class="button-copy"><b>开始作战</b><small>DEPLOY TO THE FRONT</small></span>
+          <span class="button-copy"><b>Начать операцию</b><small>ВЫДВИНУТЬСЯ НА ФРОНТ</small></span>
           <span class="button-arrow">→</span>
         </button>
       </div>
       <div class="intro-foot">
-        <span>此区域连接已加密</span>
-        <span class="intro-status"><i></i> 母舰同步正常</span>
-        <span>v1.0.7 // canvas tactical system</span>
+        <span>Локальная игра · без внешних сервисов</span>
+        <span class="intro-status"><i></i> Системы базы готовы</span>
+        <span>1.0.7 // тактическая система</span>
       </div>
     </div>
   </section>
 
   <section id="pauseScreen" class="modal-screen is-hidden" aria-hidden="true">
     <div class="modal-card modal-card--small">
-      <span class="modal-kicker">TACTICAL LINK SUSPENDED</span>
-      <h2>战术链路已暂停</h2>
-      <p>战场时间已冻结，母舰系统保持在线。</p>
+      <span class="modal-kicker">ТАКТИЧЕСКАЯ ПАУЗА</span>
+      <h2>Операция приостановлена</h2>
+      <p>Время остановлено. База ожидает ваших приказов.</p>
       <div class="modal-actions">
-        <button id="resumeButton" class="primary-button" type="button">继续作战</button>
-        <button id="restartButton" class="secondary-button" type="button">重新部署</button>
+        <button id="resumeButton" class="primary-button" type="button">Продолжить</button>
+        <button id="restartButton" class="secondary-button" type="button">Начать заново</button>
       </div>
     </div>
   </section>
@@ -292,18 +293,18 @@
           <path d="m27 40 9 9 18-20" fill="none" stroke="currentColor" stroke-width="3"/>
         </svg>
       </div>
-      <span id="endKicker" class="modal-kicker">MISSION ACCOMPLISHED</span>
-      <h2 id="endTitle">裂隙已肃清</h2>
-      <p id="endCopy">腐化母巢停止响应，星门航道重新开放。</p>
+      <span id="endKicker" class="modal-kicker">МИССИЯ ВЫПОЛНЕНА</span>
+      <h2 id="endTitle">Разлом освобождён</h2>
+      <p id="endCopy">Гнездо уничтожено. Путь к звёздным вратам снова открыт.</p>
       <div class="result-stats">
-        <div><span>行动时间</span><b id="resultTime">00:00</b></div>
-        <div><span>歼灭单位</span><b id="resultKills">0</b></div>
-        <div><span>采集晶能</span><b id="resultCrystals">0</b></div>
-        <div><span>幸存部队</span><b id="resultSurvivors">0</b></div>
+        <div><span>Время операции</span><b id="resultTime">00:00</b></div>
+        <div><span>Уничтожено</span><b id="resultKills">0</b></div>
+        <div><span>Добыто кристаллов</span><b id="resultCrystals">0</b></div>
+        <div><span>Выжило бойцов</span><b id="resultSurvivors">0</b></div>
       </div>
       <div class="modal-actions">
-        <button id="endRestartButton" class="primary-button" type="button">再次部署</button>
-        <button id="endCloseButton" class="secondary-button" type="button">观察战场</button>
+        <button id="endRestartButton" class="primary-button" type="button">Играть снова</button>
+        <button id="endCloseButton" class="secondary-button" type="button">Осмотреть поле боя</button>
       </div>
     </div>
   </section>
@@ -311,39 +312,42 @@
   <section id="helpScreen" class="help-screen is-hidden" aria-hidden="true">
     <div class="help-card">
       <header>
-        <div><span>作战手册</span><h2>战术控制协议</h2></div>
-        <button id="helpCloseButton" type="button" aria-label="关闭帮助">×</button>
+        <div><span>Справочник командира</span><h2>Управление войсками</h2></div>
+        <button id="helpCloseButton" type="button" aria-label="Закрыть справку">×</button>
       </header>
       <div class="help-grid">
         <section>
-          <h3>战场控制</h3>
-          <p><kbd>鼠标左键</kbd><span>选择单位或建筑，拖动可框选</span></p>
-          <p><kbd>鼠标右键</kbd><span>移动、攻击、采集或交付任务</span></p>
-          <p><kbd>WASD</kbd><span>移动视野，鼠标移至边缘也可平移</span></p>
-          <p><kbd>滚轮</kbd><span>缩放战术视野</span></p>
+          <h3>Обзор и выбор</h3>
+          <p><kbd>Левая кнопка мыши</kbd><span>Выбор войск или зданий; перетаскивание — рамка</span></p>
+          <p><kbd>Правая кнопка мыши</kbd><span>Движение, атака, добыча или доставка</span></p>
+          <p><kbd>WASD</kbd><span>Обзор; курсор у края экрана тоже сдвигает камеру</span></p>
+          <p><kbd>Колесо</kbd><span>Масштаб карты</span></p>
         </section>
         <section>
-          <h3>快速指令</h3>
-          <p><kbd>Q</kbd><span>攻击移动：沿途消灭敌人</span></p>
-          <p><kbd>S</kbd><span>停止当前行动</span></p>
-          <p><kbd>Space</kbd><span>将视野移回母舰</span></p>
-          <p><kbd>P</kbd><span>暂停 / 继续游戏</span></p>
+          <h3>Быстрые приказы</h3>
+          <p><kbd>Q</kbd><span>Атака с ходу: уничтожать врагов по пути</span></p>
+          <p><kbd>S</kbd><span>Остановить текущее действие</span></p>
+          <p><kbd>Пробел</kbd><span>Вернуть камеру к базе</span></p>
+          <p><kbd>P</kbd><span>Пауза / продолжить игру</span></p>
         </section>
         <section>
-          <h3>编队与生产</h3>
-          <p><kbd>Shift</kbd><span>追加选择，或一次安排多个单位</span></p>
-          <p><kbd>Ctrl + 1-9</kbd><span>保存当前作战编组</span></p>
-          <p><kbd>1-9</kbd><span>呼叫已保存的作战编组</span></p>
-          <p><kbd>ESC</kbd><span>取消建造放置或关闭窗口</span></p>
+          <h3>Отряды и производство</h3>
+          <p><kbd>Shift</kbd><span>Добавить к выбору или заказать несколько бойцов</span></p>
+          <p><kbd>Ctrl + 1-9</kbd><span>Сохранить выбранный отряд</span></p>
+          <p><kbd>1-9</kbd><span>Выбрать сохранённый отряд</span></p>
+          <p><kbd>ESC</kbd><span>Отменить строительство или закрыть окно</span></p>
         </section>
         <section class="help-note">
-          <h3>指挥官建议</h3>
-          <p>优先让拓荒者持续采集晶体，在人口接近上限时建造栖息舱。重装守卫适合吸收伤害，长弓手则应在守卫身后输出。</p>
+          <h3>Совет командиру</h3>
+          <p>Инженеры должны непрерывно добывать кристаллы. Когда лимит войск почти исчерпан, стройте жилой модуль. Гвардейцы принимают удар, а стрелки атакуют из-за их спин.</p>
         </section>
       </div>
     </div>
   </section>
 
+  <button id="fullscreenButton" class="fullscreen-button" type="button" aria-label="Включить полноэкранный режим" title="Включить полноэкранный режим" aria-pressed="false" aria-describedby="fullscreenStatus">На весь экран</button>
+  <p id="fullscreenStatus" class="fullscreen-status" role="status" aria-live="polite" hidden></p>
   <script src="game.js"></script>
+  <script src="fullscreen.js"></script>
 </body>
 </html>
